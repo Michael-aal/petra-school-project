@@ -94,21 +94,21 @@ export default function TopNavbar({ onToggle }) {
       <header className="top-navbar">
         <div className="top-left">
           <button type="button" className="menu-btn" onClick={() => onToggle?.()} aria-label="Toggle sidebar">
-            <Menu size={18} strokeWidth={2} />
+            <Menu size={18} strokeWidth={2} aria-hidden="true" focusable="false" />
           </button>
           <button type="button" className="top-search" onClick={() => setPaletteOpen(true)} aria-label="Open command palette">
-            <Search size={16} />
+            <Search size={16} aria-hidden="true" focusable="false" />
             <span className="search-placeholder">Search modules, learners, actions...</span>
             <kbd>⌘K</kbd>
           </button>
         </div>
         <div className="top-right">
           <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
+            {dark ? <Sun size={18} aria-hidden="true" focusable="false" /> : <Moon size={18} aria-hidden="true" focusable="false" />}
           </button>
           <div className="notification-menu" ref={notificationRef}>
             <button type="button" className="icon-btn notification-button" onClick={() => setNotificationsOpen((value) => !value)} aria-expanded={notificationsOpen} aria-haspopup="menu" aria-label="Notifications">
-              <Bell size={18} />
+              <Bell size={18} aria-hidden="true" focusable="false" />
               {unread > 0 && <span className="nav-badge">{unread > 9 ? "9+" : unread}</span>}
             </button>
             {notificationsOpen && (
@@ -131,7 +131,7 @@ export default function TopNavbar({ onToggle }) {
                 <strong>{getDisplayName(userInfo)}</strong>
                 <span>{userInfo?.role || "Admin"}</span>
               </div>
-              <ChevronDown size={15} />
+              <ChevronDown size={15} aria-hidden="true" focusable="false" />
             </button>
             {menuOpen && (
               <div className="account-dropdown" role="menu">
@@ -143,9 +143,9 @@ export default function TopNavbar({ onToggle }) {
                   </div>
                 </div>
                 <div className="account-dropdown-actions">
-                  <button type="button" onClick={() => navigate("/dashboard/setup/profile")}><UserIcon size={16} />Profile</button>
-                  <button type="button" onClick={() => navigate("/dashboard/settings")}><Settings size={16} />Settings</button>
-                  <button type="button" onClick={logout}><LogOut size={16} />Logout</button>
+                  <button type="button" onClick={() => navigate("/dashboard/setup/profile")}><UserIcon size={16} aria-hidden="true" focusable="false" />Profile</button>
+                  <button type="button" onClick={() => navigate("/dashboard/settings")}><Settings size={16} aria-hidden="true" focusable="false" />Settings</button>
+                  <button type="button" onClick={logout}><LogOut size={16} aria-hidden="true" focusable="false" />Logout</button>
                 </div>
               </div>
             )}
