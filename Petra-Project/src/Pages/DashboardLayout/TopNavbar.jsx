@@ -96,11 +96,11 @@ export default function TopNavbar({ onToggle }) {
           <button type="button" className="menu-btn" onClick={() => onToggle?.()} aria-label="Toggle sidebar">
             <Menu size={18} strokeWidth={2} />
           </button>
-          <div className="top-search" onClick={() => setPaletteOpen(true)} role="button" tabIndex={0} aria-label="Open command palette">
+          <button type="button" className="top-search" onClick={() => setPaletteOpen(true)} aria-label="Open command palette">
             <Search size={16} />
             <span className="search-placeholder">Search modules, learners, actions...</span>
             <kbd>⌘K</kbd>
-          </div>
+          </button>
         </div>
         <div className="top-right">
           <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
