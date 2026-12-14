@@ -488,3 +488,155 @@ html[data-theme="dark"] .sidebar-container.collapsed .sidebar-group-wrap:focus-w
   color: #93c5fd;
   background: #173d70;
 }
+
+
+/* Petra Blue & White sidebar contract.
+   This stylesheet is intentionally loaded after NuvoraShellPolish.css so
+   legacy shell rules cannot recolor the navigation surface. */
+.dashboard-shell .sidebar-container,
+.dashboard-shell .sidebar-container:not(.collapsed) {
+  --sidebar-width: 248px;
+  --sidebar-collapsed-width: 72px;
+  --sidebar-bg: #ffffff;
+  --sidebar-surface: #f8fbff;
+  --sidebar-hover: #eff6ff;
+  --sidebar-active: #eaf3ff;
+  --sidebar-text: #0f172a;
+  --sidebar-muted: #64748b;
+  --sidebar-blue: #1877f2;
+  --sidebar-border: #e2e8f0;
+  background: var(--sidebar-bg) !important;
+  background-image: none !important;
+  color: var(--sidebar-text) !important;
+  border-right: 1px solid var(--sidebar-border) !important;
+  box-shadow: 2px 0 18px rgb(15 23 42 / 4%) !important;
+}
+.dashboard-shell .sidebar-container.collapsed {
+  width: var(--sidebar-collapsed-width) !important;
+  min-width: var(--sidebar-collapsed-width) !important;
+}
+.dashboard-shell .sidebar-container .sidebar-header,
+.dashboard-shell .sidebar-container .sidebar-footer {
+  border-color: var(--sidebar-border) !important;
+}
+.dashboard-shell .sidebar-container .sidebar-contaner-logo {
+  background: var(--sidebar-blue) !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 12px rgb(24 119 242 / 16%) !important;
+}
+.dashboard-shell .sidebar-container .sidebar-contaner-logo svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+.dashboard-shell .sidebar-container .brand-title,
+.dashboard-shell .sidebar-container .sidebar-user h3 {
+  color: var(--sidebar-text) !important;
+}
+.dashboard-shell .sidebar-container .brand-sub,
+.dashboard-shell .sidebar-container .sidebar-section-label,
+.dashboard-shell .sidebar-container .sidebar-user h4 {
+  color: var(--sidebar-muted) !important;
+}
+.dashboard-shell .sidebar-container .sidebar-assistant,
+.dashboard-shell .sidebar-container .sidebar-link,
+.dashboard-shell .sidebar-container .sidebar-group,
+.dashboard-shell .sidebar-container .sidebar-child {
+  color: var(--sidebar-muted) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+.dashboard-shell .sidebar-container .sidebar-assistant:hover,
+.dashboard-shell .sidebar-container .sidebar-link:hover,
+.dashboard-shell .sidebar-container .sidebar-group:hover,
+.dashboard-shell .sidebar-container .sidebar-child:hover {
+  color: var(--sidebar-text) !important;
+  background: var(--sidebar-hover) !important;
+}
+.dashboard-shell .sidebar-container .sidebar-assistant.active,
+.dashboard-shell .sidebar-container .sidebar-link.active,
+.dashboard-shell .sidebar-container .sidebar-group.group-active,
+.dashboard-shell .sidebar-container .sidebar-child.active {
+  color: var(--sidebar-blue) !important;
+  background: var(--sidebar-active) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.dashboard-shell .sidebar-container .sidebar-link.active::before,
+.dashboard-shell .sidebar-container .sidebar-group.group-active::before,
+.dashboard-shell .sidebar-container .sidebar-child.active::before,
+.dashboard-shell .sidebar-container .sidebar-assistant.active::before {
+  background: var(--sidebar-blue) !important;
+}
+.dashboard-shell .sidebar-container .sidebar-icon,
+.dashboard-shell .sidebar-container .child-icon,
+.dashboard-shell .sidebar-container .arrow-icon,
+.dashboard-shell .sidebar-container .sidebar-assistant-icon,
+.dashboard-shell .sidebar-container svg.lucide {
+  color: currentColor !important;
+  stroke: currentColor !important;
+}
+.dashboard-shell .sidebar-container .sidebar-children {
+  border-left-color: var(--sidebar-border) !important;
+}
+.dashboard-shell .sidebar-container .sidebar-child.active {
+  background: var(--sidebar-active) !important;
+}
+.dashboard-shell .sidebar-container .sidebar-close {
+  color: var(--sidebar-muted) !important;
+  background: #ffffff !important;
+  border-color: var(--sidebar-border) !important;
+}
+.dashboard-shell .sidebar-container .sidebar-close:hover {
+  color: var(--sidebar-blue) !important;
+  background: var(--sidebar-hover) !important;
+  border-color: #bfdbfe !important;
+}
+.dashboard-shell .sidebar-container .sidebar-group:focus-visible,
+.dashboard-shell .sidebar-container .sidebar-link:focus-visible,
+.dashboard-shell .sidebar-container .sidebar-assistant:focus-visible,
+.dashboard-shell .sidebar-container .sidebar-child:focus-visible,
+.dashboard-shell .sidebar-container .sidebar-close:focus-visible {
+  outline: 2px solid var(--sidebar-blue) !important;
+  outline-offset: 2px;
+}
+.dashboard-shell .sidebar-container .sidebar-group-wrap {
+  position: relative;
+}
+.dashboard-shell .sidebar-container .sidebar-group {
+  min-height: 42px;
+}
+.dashboard-shell .sidebar-container .sidebar-child {
+  min-height: 40px;
+}
+.dashboard-shell .sidebar-container .sidebar-footer {
+  background: var(--sidebar-bg) !important;
+}
+
+/* Keep the chosen blue-and-white identity while respecting the app theme toggle. */
+html[data-theme="dark"] .dashboard-shell .sidebar-container {
+  --sidebar-bg: #111827;
+  --sidebar-surface: #172235;
+  --sidebar-hover: #1e3554;
+  --sidebar-active: #173d70;
+  --sidebar-text: #f8fafc;
+  --sidebar-muted: #cbd5e1;
+  --sidebar-border: #334155;
+  --sidebar-blue: #60a5fa;
+  background: var(--sidebar-bg) !important;
+  color: var(--sidebar-text) !important;
+  border-right-color: var(--sidebar-border) !important;
+}
+html[data-theme="dark"] .dashboard-shell .sidebar-container .sidebar-close {
+  color: var(--sidebar-muted) !important;
+  background: #172235 !important;
+  border-color: var(--sidebar-border) !important;
+}
+html[data-theme="dark"] .dashboard-shell .sidebar-container .sidebar-close:hover {
+  color: #bfdbfe !important;
+  background: var(--sidebar-hover) !important;
+  border-color: #4777ad !important;
+}
+html[data-theme="dark"] .dashboard-shell .sidebar-container .sidebar-child.active {
+  background: var(--sidebar-active) !important;
+}
