@@ -1,4 +1,4 @@
-import { CheckCircle2, ShieldCheck, GraduationCap, BarChart3 } from "lucide-react";
+import { ShieldCheck, GraduationCap, BarChart3 } from "lucide-react";
 
 const NuvoraLogo = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -32,7 +32,7 @@ export default function AuthShell({ children, eyebrow, title, subtitle, footnote
             <ul className="auth-visual-points">
               <li><ShieldCheck size={18} /> Secure access for every school role</li>
               <li><GraduationCap size={18} /> Connected learning and administration</li>
-              <li><ChartNoAxesCombined size={18} /> Clearer insight into school activity</li>
+              <li><BarChart3 size={18} /> Clearer insight into school activity</li>
             </ul>
           </aside>
         )}
