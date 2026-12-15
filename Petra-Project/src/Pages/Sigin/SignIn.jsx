@@ -211,8 +211,8 @@ export default function SignIn() {
   return (
     <AuthShell
       eyebrow="Welcome back"
-      title="Sign in"
-      subtitle="Enter your credentials to access your school workspace."
+      title="Your school, working in sync."
+      subtitle="A secure, connected workspace for the people and work that keep your school moving."
       variant="signin"
       footnote=""
     >
