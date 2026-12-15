@@ -113,16 +113,16 @@ const steps = [
 
 const questions = [
   {
-    question: "Who is Petra designed for?",
-    answer: "Petra brings together school leaders, administrators, teachers, parents and students, with experiences shaped around each role.",
+    question: "Who is Nuvora designed for?",
+    answer: "Nuvora brings together school leaders, administrators, teachers, parents and students, with experiences shaped around each role.",
   },
   {
-    question: "Can people use Petra on a phone?",
+    question: "Can people use Nuvora on a phone?",
     answer: "Yes. The public website and school workspaces are designed to adapt to phones, tablets and desktop screens.",
   },
   {
     question: "Do all users see the same information?",
-    answer: "No. Petra is built around role-aware access so people can work with the information relevant to their responsibilities.",
+    answer: "No. Nuvora is built around role-aware access so people can work with the information relevant to their responsibilities.",
   },
   {
     question: "Where can I learn more about the platform?",
@@ -136,7 +136,7 @@ function MiniBar({ height }) {
 
 function DashboardPreview() {
   return (
-    <div className="landing-preview-wrap" aria-label="Illustrative preview of the Petra school workspace">
+    <div className="landing-preview-wrap" aria-label="Illustrative preview of the Nuvora school workspace">
       <div className="preview-orb preview-orb-one" />
       <div className="preview-orb preview-orb-two" />
       <div className="preview-float preview-float-top">
@@ -153,7 +153,7 @@ function DashboardPreview() {
         <div className="preview-window-top">
           <div className="preview-window-brand">
             <span className="preview-logo">P</span>
-            <b>Petra</b>
+            <b>Nuvora</b>
           </div>
           <div className="preview-window-actions"><i /><i /><i /></div>
         </div>
@@ -212,7 +212,7 @@ export default function LandingPage() {
           <div className="landing-eyebrow"><span className="eyebrow-dot" /> THE SCHOOL MANAGEMENT PLATFORM</div>
           <h1>Bring your whole school <span>into focus.</span></h1>
           <p className="landing-text">
-            Petra connects the people, learning and everyday operations behind a thriving school — in one clear, thoughtfully designed workspace.
+            Nuvora connects the people, learning and everyday operations behind a thriving school — in one clear, thoughtfully designed workspace.
           </p>
           <div className="landing-actions">
             <NavLink to="/get-started" className="landing-button landing-button-primary">
@@ -248,7 +248,7 @@ export default function LandingPage() {
             <p className="landing-kicker">A better way to run school</p>
             <h2 className="section-title">The important parts of school, working better together.</h2>
           </div>
-          <p className="section-lead">From the front office to the classroom and home, Petra helps keep everyday work connected without making the experience feel complicated.</p>
+          <p className="section-lead">From the front office to the classroom and home, Nuvora helps keep everyday work connected without making the experience feel complicated.</p>
         </div>
         <div className="feature-grid">
           {features.map(({ icon: Icon, title, text, tone }) => (
@@ -305,16 +305,16 @@ export default function LandingPage() {
           <div className="showcase-copy">
             <p className="landing-kicker">Clarity you can act on</p>
             <h2>Less time searching. More time moving your school forward.</h2>
-            <p>Keep important academic, administrative and financial information within reach. Petra is designed to help teams understand what is happening and take the next step with confidence.</p>
+            <p>Keep important academic, administrative and financial information within reach. Nuvora is designed to help teams understand what is happening and take the next step with confidence.</p>
             <div className="showcase-checks">
               <span><Check size={16} /> Clear, role-based workspaces</span>
               <span><Check size={16} /> Connected school workflows</span>
               <span><Check size={16} /> Responsive across devices</span>
             </div>
-            <NavLink to="/solution" className="showcase-link">Explore Petra solutions <ArrowRight size={16} /></NavLink>
+            <NavLink to="/solution" className="showcase-link">Explore Nuvora solutions <ArrowRight size={16} /></NavLink>
           </div>
           <div className="showcase-visual">
-            <div className="showcase-visual-top"><span className="showcase-mark">P</span><b>Petra workspace</b><span className="showcase-status"><i /> Organized</span></div>
+            <div className="showcase-visual-top"><span className="showcase-mark">P</span><b>Nuvora workspace</b><span className="showcase-status"><i /> Organized</span></div>
             <div className="showcase-stat-row">
               <div><span>Academic records</span><b><BookOpen size={16} /> Connected</b></div>
               <div><span>School operations</span><b><LayoutDashboard size={16} /> In one place</b></div>
@@ -336,7 +336,7 @@ export default function LandingPage() {
           <div className="trust-copy">
             <p className="landing-kicker">Trust is part of the experience</p>
             <h2>School information should be handled with care.</h2>
-            <p>Petra is designed around role-aware access and clear workflows, helping people work with the school information they are authorized to use.</p>
+            <p>Nuvora is designed around role-aware access and clear workflows, helping people work with the school information they are authorized to use.</p>
           </div>
           <div className="trust-points">
             <span><Check size={15} /> Role-aware access</span>
@@ -366,7 +366,7 @@ export default function LandingPage() {
         <div className="cta-orb" />
         <div className="cta-copy">
           <p className="landing-kicker">A clearer school day starts here</p>
-          <h2>Bring your school together with Petra.</h2>
+          <h2>Bring your school together with Nuvora.</h2>
           <p>Take the next step toward a more connected school experience.</p>
         </div>
         <div className="cta-actions">
