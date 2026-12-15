@@ -467,14 +467,14 @@
 }
 
 .tn-notice__copy strong {
-  color: white;
+  color: var(--tn-text);
   font-size: 12px;
   line-height: 16px;
   font-weight: 650;
 }
 
 .tn-notice__copy span {
-  color: lightgray;
+  color: var(--tn-text-2);
   font-size: 11px;
   line-height: 16px;
 }
@@ -728,5 +728,46 @@
     max-width: 38vw;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+
+/* Admin notification content must remain readable in both themes. */
+.tn-root .tn-notice__copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tn-root .tn-notice__copy strong,
+.tn-root .tn-notice__copy span {
+  overflow-wrap: anywhere;
+}
+.tn-root .tn-notice:focus-visible,
+.tn-root .tn-menu-item:focus-visible,
+.tn-root .tn-text-btn:focus-visible,
+.tn-root .tn-x-btn:focus-visible,
+.tn-root .tn-profile-btn:focus-visible,
+.tn-root .tn-btn:focus-visible {
+  outline: 2px solid #1769d2;
+  outline-offset: 3px;
+}
+.tn-root .tn-text-btn:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+@media (max-width: 380px) {
+  .tn-root {
+    padding-inline: 8px;
+  }
+  .tn-root__right {
+    gap: 3px;
+  }
+  .tn-greeting__line {
+    max-width: 34vw;
+  }
+  .tn-root button.tn-btn,
+  .tn-root button.tn-profile-btn {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
   }
 }
