@@ -200,6 +200,24 @@ function DashboardLay() {
   };
   const closeSidebar = () => setMobileOpen(false);
 
+  // Keep the page from scrolling behind the mobile navigation drawer.
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen]);
+
   if (!authReady) return null;
   if (!userInfo?.email) return <Navigate to="/signin" replace />;
   return (
