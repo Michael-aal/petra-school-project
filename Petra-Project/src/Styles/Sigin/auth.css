@@ -1864,3 +1864,32 @@
   .auth-form:has(input[name="firstName"]) > .auth-field-row { grid-template-columns:1fr; }
   .auth-page:not(:has(.registration-choice-grid)) .auth-meta-row { flex-direction:row; align-items:center; }
 }
+
+/* Parent and invitation-based staff registration forms share the same grid rhythm. */
+.auth-shell--parent-register .auth-form,
+.auth-shell--staff-register .auth-form {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:18px 16px;
+}
+.auth-shell--parent-register .auth-form > .auth-form-header,
+.auth-shell--parent-register .auth-form > .auth-alert,
+.auth-shell--parent-register .auth-form > .auth-submit,
+.auth-shell--parent-register .auth-form > .auth-switch,
+.auth-shell--staff-register .auth-form > .auth-form-header,
+.auth-shell--staff-register .auth-form > .auth-alert,
+.auth-shell--staff-register .auth-form > .auth-submit,
+.auth-shell--staff-register .auth-form > .auth-switch {
+  grid-column:1 / -1;
+}
+.auth-shell--parent-register .auth-form > .auth-field,
+.auth-shell--staff-register .auth-form > .auth-field { min-width:0; }
+.auth-shell--parent-register .auth-input-wrap,
+.auth-shell--staff-register .auth-input-wrap { min-height:50px; }
+@media (max-width:560px) {
+  .auth-shell--parent-register .auth-form,
+  .auth-shell--staff-register .auth-form { grid-template-columns:1fr; gap:15px; }
+  .auth-shell--parent-register .auth-form > *,
+  .auth-shell--staff-register .auth-form > * { grid-column:1 / -1; }
+}
