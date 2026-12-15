@@ -14,11 +14,11 @@ export default function StatCard({
     <article className={`dashboard-stat-card tone-${tone}`} style={accent ? { borderColor: accent } : undefined}>
       <div className="dashboard-stat-card-top">
         <div className="dashboard-stat-card-icon">
-          <Icon size={16} />
+          <Icon size={18} aria-hidden="true" focusable="false" />
         </div>
         {trend ? (
           <div className="dashboard-stat-card-trend">
-            <ArrowUpRight size={13} />
+            <ArrowUpRight size={14} aria-hidden="true" focusable="false" />
             <span>{trend}</span>
           </div>
         ) : null}

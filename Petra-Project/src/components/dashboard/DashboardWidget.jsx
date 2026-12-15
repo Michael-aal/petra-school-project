@@ -12,12 +12,12 @@ export default function DashboardWidget({ title, subtitle, actionLabel, actionHr
           onAction ? (
             <button className="dashboard-widget-action" type="button" onClick={onAction}>
               <span>{actionLabel}</span>
-              <ArrowRight size={14} />
+              <ArrowRight size={16} aria-hidden="true" focusable="false" />
             </button>
           ) : (
             <a className="dashboard-widget-action" href={actionHref || "#"}>
               <span>{actionLabel}</span>
-              <ArrowRight size={14} />
+              <ArrowRight size={16} aria-hidden="true" focusable="false" />
             </a>
           )
         ) : null}
