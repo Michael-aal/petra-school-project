@@ -150,3 +150,55 @@
 @media (prefers-reduced-motion: reduce) {
   .auth-page *, .auth-page *::before, .auth-page *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+
+/* Keep the redesigned authentication pages compatible with the existing theme toggle. */
+html[data-theme="dark"] .auth-page {
+  --auth-canvas:#101827; --auth-white:#182438; --auth-ink:#e7eef8;
+  --auth-muted:#a6b5c9; --auth-border:#33445c; --auth-blue-soft:#1a3556;
+  --auth-blue-border:#355b87; background:
+    radial-gradient(circle at 12% 12%, rgba(48,112,196,.16), transparent 28rem),
+    radial-gradient(circle at 92% 88%, rgba(23,62,108,.12), transparent 24rem), #101827;
+  color:#e7eef8;
+}
+html[data-theme="dark"] .auth-shell {
+  border-color:#2c3c53; background:rgba(20,32,50,.94);
+  box-shadow:0 24px 70px rgba(0,0,0,.28);
+}
+html[data-theme="dark"] .auth-form {
+  border-color:#33445c; background:#182438; box-shadow:0 12px 34px rgba(0,0,0,.16);
+}
+html[data-theme="dark"] .auth-brand, html[data-theme="dark"] .auth-form-header h2,
+html[data-theme="dark"] .auth-field > span, html[data-theme="dark"] .registration-entry-heading h1,
+html[data-theme="dark"] .registration-choice-header h2,
+html[data-theme="dark"] .registration-choice-card h3 { color:#e7eef8; }
+html[data-theme="dark"] .auth-brand-sub, html[data-theme="dark"] .auth-form-header p,
+html[data-theme="dark"] .auth-switch, html[data-theme="dark"] .auth-footnote,
+html[data-theme="dark"] .auth-copyright, html[data-theme="dark"] .registration-entry-heading p,
+html[data-theme="dark"] .registration-choice-card p { color:#a6b5c9; }
+html[data-theme="dark"] .auth-input-wrap {
+  border-color:#40536d; background:#111d2e;
+}
+html[data-theme="dark"] .auth-input-wrap input, html[data-theme="dark"] .auth-input-wrap select,
+html[data-theme="dark"] .auth-input-wrap textarea { color:#edf4ff; }
+html[data-theme="dark"] .auth-input-wrap input::placeholder,
+html[data-theme="dark"] .auth-input-wrap textarea::placeholder { color:#9aabc0; }
+html[data-theme="dark"] .auth-input-wrap:focus-within { border-color:#75a9ef; background:#14243a; }
+html[data-theme="dark"] .auth-eye-btn { color:#a6b5c9; }
+html[data-theme="dark"] .auth-eye-btn:hover { background:#223d60; color:#cfe2ff; }
+html[data-theme="dark"] .auth-link, html[data-theme="dark"] .auth-switch a,
+html[data-theme="dark"] .registration-entry-topbar a, html[data-theme="dark"] .registration-help a { color:#8dbbff; }
+html[data-theme="dark"] .registration-choice-card {
+  border-color:#33445c; background:#142137;
+}
+html[data-theme="dark"] .registration-choice-card:hover { border-color:#5b8dca; }
+html[data-theme="dark"] .registration-entry-topbar { border-color:#33445c; }
+html[data-theme="dark"] .registration-home-link { color:#e7eef8 !important; }
+html[data-theme="dark"] .registration-journey { border-color:#33445c; background:#142137; }
+html[data-theme="dark"] .registration-journey li { color:#a6b5c9; }
+html[data-theme="dark"] .registration-journey li + li { border-color:#33445c; }
+html[data-theme="dark"] .registration-journey span { background:#2c3d55; color:#c4d2e4; }
+html[data-theme="dark"] .registration-journey .is-active { background:#1a3556; color:#b8d5ff; }
+html[data-theme="dark"] .registration-secure-note { border-color:#355b87; background:#1a3556; color:#b8d5ff; }
+html[data-theme="dark"] .registration-choice-icon { border-color:#355b87; background:#1a3556; color:#b8d5ff; }
+html[data-theme="dark"] .auth-alert { background:#3a2027; border-color:#75414a; color:#ffc3c8; }
