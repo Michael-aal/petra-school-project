@@ -208,7 +208,7 @@ function DashboardLay() {
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") closeSidebar();
+      if (event.key === "Escape") setMobileOpen(false);
     };
 
     window.addEventListener("keydown", handleKeyDown);
