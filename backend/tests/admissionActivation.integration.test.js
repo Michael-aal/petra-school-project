@@ -18,6 +18,7 @@ test("admission enrollment stays pending until verified school-fee activation", 
       data: {
         schoolId: school.id,
         status: "approved",
+        examResult: "passed",
         applicantName: "Pending Applicant",
         parentEmail: `parent-${suffix}@example.test`,
       },
