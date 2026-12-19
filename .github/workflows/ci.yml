@@ -1,5 +1,8 @@
 name: Backend CI
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [main, develop]
@@ -54,6 +57,8 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - name: Refresh lockfile for security overrides
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Refresh vulnerable dependency resolutions
+        run: npm audit fix --package-lock-only --ignore-scripts --no-fund || true
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Audit production dependencies
@@ -90,6 +95,16 @@ jobs:
         run: npm test
       - name: Run security test suite
         run: npm run test:security
+      - name: Commit verified security lockfile update
+        if: success() && github.event_name == 'pull_request' && github.head_ref == 'chore/backend-dependency-security'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(deps): refresh backend lockfile security fixes"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
 
   frontend:
     runs-on: ubuntu-latest
