@@ -19,6 +19,10 @@ test("skipped migration SQL is a valid no-op marker", () => {
     buildNoopMigrationSql("20260911070535_add_admin_user_relation"),
     /CI\/production-only: historical migration skipped/,
   );
+  assert.match(
+    buildNoopMigrationSql("20260911070535_add_admin_user_relation"),
+    /\n-- Migration:/,
+  );
 });
 
 test("migration connections prefer DIRECT_URL over the pooled DATABASE_URL", () => {
