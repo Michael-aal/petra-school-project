@@ -19,7 +19,8 @@
     "db:migrate": "prisma migrate dev",
     "db:reset": "prisma migrate reset",
     "db:seed": "prisma db seed",
-    "admin:reset-superadmin": "node scripts/reset-superadmin.js"
+    "admin:reset-superadmin": "node scripts/reset-superadmin.js",
+    "audit:prod": "npm audit --omit=dev --audit-level=high"
   },
   "repository": {
     "type": "git",
