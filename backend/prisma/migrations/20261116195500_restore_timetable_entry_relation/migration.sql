@@ -126,6 +126,9 @@ END $$;
 ALTER TABLE "TimetableEntry"
   ALTER COLUMN "timetableId" SET NOT NULL;
 
+CREATE INDEX IF NOT EXISTS "TimetableEntry_schoolId_dayOfWeek_startTime_idx"
+  ON "TimetableEntry"("schoolId", "dayOfWeek", "startTime");
+
 DO $$
 BEGIN
   IF NOT EXISTS (
