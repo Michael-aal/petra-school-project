@@ -86,6 +86,18 @@ jobs:
         env:
           DATABASE_URL: ${{ env.DATABASE_URL }}
         run: node prisma/seed.js
+      - name: Generate ephemeral JWT keys for tests
+        run: |
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$RUNNER_TEMP/petra-test-private.pem"
+          openssl pkey -in "$RUNNER_TEMP/petra-test-private.pem" -pubout -out "$RUNNER_TEMP/petra-test-public.pem"
+          {
+            echo 'JWT_PRIVATE_KEY<<PETRA_TEST_PRIVATE_KEY'
+            cat "$RUNNER_TEMP/petra-test-private.pem"
+            echo 'PETRA_TEST_PRIVATE_KEY'
+            echo 'JWT_PUBLIC_KEY<<PETRA_TEST_PUBLIC_KEY'
+            cat "$RUNNER_TEMP/petra-test-public.pem"
+            echo 'PETRA_TEST_PUBLIC_KEY'
+          } >> "$GITHUB_ENV"
       - name: Execute test suite
         run: npm test
       - name: Run security test suite

@@ -557,7 +557,12 @@ export const admissionService = {
     const applicantId = `APP-${schoolId}-${Date.now()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
     const admissionColumns = await getAdmissionColumns();
     const allCols = await getAllAdmissionColumns();
-    const baseSubmissionData = payload.submissionData || payload;
+    const sourceSubmissionData = payload.submissionData && typeof payload.submissionData === "object" && !Array.isArray(payload.submissionData)
+      ? payload.submissionData
+      : payload;
+    const baseSubmissionData = Object.fromEntries(
+      Object.entries(sourceSubmissionData).filter(([key]) => key !== "applicationToken"),
+    );
     const examRef = `EXM-${schoolId}-${Date.now()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
     const payloadWithCodes = Object.assign({}, baseSubmissionData, { applicationCode: code, admissionCode: code, examReference: examRef, _generatedAt: new Date().toISOString() });
     payloadWithCodes.applicantId = applicantId;
