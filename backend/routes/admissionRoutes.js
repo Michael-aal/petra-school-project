@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { validationResult } from "express-validator";
 import { protect, protectOptional, requireRole, schoolGuard } from "../middleware/authMiddleware.js";
+import { createRateLimiter } from "../middleware/rateLimiter.js";
 import {
   createAdmission,
   listAdmissions,
@@ -15,6 +16,13 @@ import { requirePublicSchoolContext } from "../middleware/publicSchoolContext.js
 
 const router = Router();
 const schoolAdmin = requireRole(["admin", "principal", "school_admin", "school_administrator", "super_admin", "superadmin"]);
+const publicStudentAdmissionRateLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 8,
+  scope: "public-student-admission",
+  keyGenerator: (req) => String(req.ip || "unknown"),
+  message: "Too many admission submissions. Please try again later.",
+});
 
 const validate = (req, res, next) => {
   const errors = validationResult(req);
@@ -24,7 +32,7 @@ const validate = (req, res, next) => {
   return next();
 };
 
-router.post("/", createAdmissionValidator, validate, protectOptional, requirePublicSchoolContext("body", "student"), createAdmission);
+router.post("/", publicStudentAdmissionRateLimiter, createAdmissionValidator, validate, protectOptional, requirePublicSchoolContext("body", "student"), createAdmission);
 router.get("/", protect, schoolGuard, schoolAdmin, listAdmissions);
 router.get("/:id", protect, schoolGuard, schoolAdmin, getAdmissionById);
 router.patch("/:id/approve", protect, schoolGuard, schoolAdmin, approveAdmission);
