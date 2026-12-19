@@ -17,7 +17,7 @@ export const MIGRATION_LOCK_RETRY_ATTEMPTS = 24;
 export const MIGRATION_LOCK_RETRY_DELAY_MS = 5000;
 
 export const buildNoopMigrationSql = (migrationName) =>
-  `-- CI/production-only: historical migration skipped because it is incompatible with the current authoritative Prisma schema.\\n-- Migration: ${migrationName}\\n`;
+  `-- CI/production-only: historical migration skipped because it is incompatible with the current authoritative Prisma schema.\n-- Migration: ${migrationName}\n`;
 
 export const getMigrationDatabaseUrl = (environment = process.env) => {
   const directUrl = String(environment.DIRECT_URL || "").trim();
@@ -66,8 +66,8 @@ export const isDatabaseConnectivityError = (error) => {
     current = current.cause;
   }
 
-  const message = parts.filter(Boolean).join("\\n");
-  return /P1001\\b|P1002\\b|DatabaseNotReachable|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EHOSTUNREACH|Can't reach database server|connection timed out|connection refused/i.test(message);
+  const message = parts.filter(Boolean).join("\n");
+  return /P1001\b|P1002\b|DatabaseNotReachable|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EHOSTUNREACH|Can't reach database server|connection timed out|connection refused/i.test(message);
 };
 
 export const isMigrationLockTimeout = (error) => {
@@ -75,13 +75,13 @@ export const isMigrationLockTimeout = (error) => {
     error?.message,
     error?.stderr?.toString?.(),
     error?.stdout?.toString?.(),
-  ].filter(Boolean).join("\\n");
+  ].filter(Boolean).join("\n");
 
   return (
     error?.status === 1 &&
-    (/P1002\\b/i.test(message) ||
+    (/P1002\b/i.test(message) ||
       /timed out trying to acquire a postgres advisory lock/i.test(message) ||
-      /pg_advisory_lock\\(/i.test(message))
+      /pg_advisory_lock\(/i.test(message))
   );
 };
 
