@@ -1,13 +1,39 @@
--- Restore the timetable relation omitted by the intentionally skipped
--- historical 20260911070535_add_admin_user_relation migration.
---
--- Existing entries are assigned to a dedicated recovery timetable per school.
--- This avoids attaching legacy entries to an unrelated timetable that may
--- already represent a specific academic schedule.
+-- Restore only the timetable schema omitted when the incompatible
+-- historical 20260911070535_add_admin_user_relation migration is skipped.
+-- Keep this migration safe for both fresh and existing databases.
+
+CREATE TABLE IF NOT EXISTS "Timetable" (
+  "id" TEXT NOT NULL,
+  "schoolId" INTEGER NOT NULL,
+  "name" TEXT NOT NULL,
+  "description" TEXT,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt" TIMESTAMP(3) NOT NULL,
+  CONSTRAINT "Timetable_pkey" PRIMARY KEY ("id")
+);
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conname = 'Timetable_schoolId_fkey'
+      AND conrelid = '"Timetable"'::regclass
+  ) THEN
+    ALTER TABLE "Timetable"
+      ADD CONSTRAINT "Timetable_schoolId_fkey"
+      FOREIGN KEY ("schoolId")
+      REFERENCES "School"("id")
+      ON DELETE CASCADE
+      ON UPDATE CASCADE;
+  END IF;
+END $$;
 
 ALTER TABLE "TimetableEntry"
   ADD COLUMN IF NOT EXISTS "timetableId" TEXT;
 
+-- Preserve valid same-school timetable assignments. Missing, dangling, and
+-- cross-school assignments are moved to a recovery timetable for that school.
 INSERT INTO "Timetable" (
   "id",
   "schoolId",
@@ -17,21 +43,24 @@ INSERT INTO "Timetable" (
   "updatedAt"
 )
 SELECT
-  'legacy-' || md5('timetable-entry-recovery:' || schools."schoolId"::text),
-  schools."schoolId",
+  'legacy-' || md5('timetable-entry-recovery:' || entries."schoolId"::text),
+  entries."schoolId",
   'Recovered Timetable Entries',
   'Automatically created to retain timetable entries created before timetable grouping was introduced.',
   CURRENT_TIMESTAMP,
   CURRENT_TIMESTAMP
 FROM (
-  SELECT DISTINCT "schoolId"
-  FROM "TimetableEntry"
-  WHERE "timetableId" IS NULL
-) AS schools
+  SELECT DISTINCT entry."schoolId"
+  FROM "TimetableEntry" AS entry
+  LEFT JOIN "Timetable" AS assigned
+    ON assigned."id" = entry."timetableId"
+   AND assigned."schoolId" = entry."schoolId"
+  WHERE assigned."id" IS NULL
+) AS entries
 WHERE NOT EXISTS (
   SELECT 1
   FROM "Timetable" AS existing
-  WHERE existing."schoolId" = schools."schoolId"
+  WHERE existing."schoolId" = entries."schoolId"
     AND existing."name" = 'Recovered Timetable Entries'
 );
 
@@ -44,16 +73,24 @@ SET "timetableId" = (
   ORDER BY timetable."createdAt" ASC, timetable."id" ASC
   LIMIT 1
 )
-WHERE entry."timetableId" IS NULL;
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM "Timetable" AS assigned
+  WHERE assigned."id" = entry."timetableId"
+    AND assigned."schoolId" = entry."schoolId"
+);
 
 DO $$
 BEGIN
   IF EXISTS (
     SELECT 1
-    FROM "TimetableEntry"
-    WHERE "timetableId" IS NULL
+    FROM "TimetableEntry" AS entry
+    LEFT JOIN "Timetable" AS assigned
+      ON assigned."id" = entry."timetableId"
+     AND assigned."schoolId" = entry."schoolId"
+    WHERE assigned."id" IS NULL
   ) THEN
-    RAISE EXCEPTION 'Cannot enforce TimetableEntry.timetableId: one or more entries could not be assigned to a recovery timetable.';
+    RAISE EXCEPTION 'Cannot enforce TimetableEntry.timetableId: one or more entries could not be assigned to a timetable belonging to the same school.';
   END IF;
 END $$;
 
