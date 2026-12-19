@@ -33,7 +33,7 @@ ALTER TABLE "TimetableEntry"
   ADD COLUMN IF NOT EXISTS "timetableId" TEXT;
 
 -- Match the authoritative Prisma relation's cascading school ownership.
-DO $
+DO $$
 BEGIN
   IF EXISTS (
     SELECT 1
@@ -59,7 +59,7 @@ BEGIN
       ON DELETE CASCADE
       ON UPDATE CASCADE;
   END IF;
-END $;
+END $$;
 
 -- Preserve valid same-school timetable assignments. Missing, dangling, and
 -- cross-school assignments are moved to a recovery timetable for that school.
