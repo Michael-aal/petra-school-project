@@ -210,18 +210,35 @@ export const academicService = {
   },
 
   listTimetable: async (user) => prisma.timetableEntry.findMany({ where: { schoolId: getSchoolId(user) }, orderBy: [{ dayOfWeek: "asc" }, { startTime: "asc" }] }),
-  createTimetable: async (user, payload) => safeTimetable(await prisma.timetableEntry.create({ data: {
+  assertSchoolTimetable: async (user, timetableId) => {
+    const schoolId = getSchoolId(user);
+    const normalizedId = String(timetableId || "").trim();
+    if (!normalizedId) throw Object.assign(new Error("A timetable is required."), { statusCode: 400 });
+    const timetable = await prisma.timetable.findFirst({
+      where: { id: normalizedId, schoolId },
+      select: { id: true },
+    });
+    if (!timetable) throw Object.assign(new Error("Timetable not found for this school."), { statusCode: 404 });
+    return normalizedId;
+  },
+  createTimetable: async (user, payload) => {
+    const timetableId = await academicService.assertSchoolTimetable(user, payload.timetableId);
+    return safeTimetable(await prisma.timetableEntry.create({ data: {
     className: String(payload.className).trim(),
     subjectName: String(payload.subjectName).trim(),
     dayOfWeek: String(payload.dayOfWeek).trim(),
     startTime: String(payload.startTime).trim(),
     endTime: String(payload.endTime).trim(),
     room: payload.room ? String(payload.room).trim() : null,
-    timetableId: String(payload.timetableId).trim(),
+    timetableId,
     schoolId: getSchoolId(user),
-  } })),
+  } }));
+  },
   updateTimetable: async (user, id, payload) => {
     await assertScopedRecord(prisma.timetableEntry, user, id, "Timetable entry");
+    const timetableId = payload.timetableId !== undefined
+      ? await academicService.assertSchoolTimetable(user, payload.timetableId)
+      : undefined;
     return safeTimetable(await prisma.timetableEntry.update({ where: { id }, data: {
       ...(payload.className !== undefined ? { className: String(payload.className).trim() } : {}),
       ...(payload.subjectName !== undefined ? { subjectName: String(payload.subjectName).trim() } : {}),
@@ -229,7 +246,7 @@ export const academicService = {
       ...(payload.startTime !== undefined ? { startTime: String(payload.startTime).trim() } : {}),
       ...(payload.endTime !== undefined ? { endTime: String(payload.endTime).trim() } : {}),
       ...(payload.room !== undefined ? { room: payload.room ? String(payload.room).trim() : null } : {}),
-      ...(payload.timetableId !== undefined ? { timetableId: String(payload.timetableId).trim() } : {}),
+      ...(timetableId !== undefined ? { timetableId } : {}),
     } }));
   },
   deleteTimetable: async (user, id) => {
