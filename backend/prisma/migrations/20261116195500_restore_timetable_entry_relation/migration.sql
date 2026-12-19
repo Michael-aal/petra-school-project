@@ -32,6 +32,35 @@ END $$;
 ALTER TABLE "TimetableEntry"
   ADD COLUMN IF NOT EXISTS "timetableId" TEXT;
 
+-- Match the authoritative Prisma relation's cascading school ownership.
+DO $
+BEGIN
+  IF EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conname = 'TimetableEntry_schoolId_fkey'
+      AND conrelid = '"TimetableEntry"'::regclass
+      AND confdeltype <> 'c'
+  ) THEN
+    ALTER TABLE "TimetableEntry"
+      DROP CONSTRAINT "TimetableEntry_schoolId_fkey";
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conname = 'TimetableEntry_schoolId_fkey'
+      AND conrelid = '"TimetableEntry"'::regclass
+  ) THEN
+    ALTER TABLE "TimetableEntry"
+      ADD CONSTRAINT "TimetableEntry_schoolId_fkey"
+      FOREIGN KEY ("schoolId")
+      REFERENCES "School"("id")
+      ON DELETE CASCADE
+      ON UPDATE CASCADE;
+  END IF;
+END $;
+
 -- Preserve valid same-school timetable assignments. Missing, dangling, and
 -- cross-school assignments are moved to a recovery timetable for that school.
 INSERT INTO "Timetable" (
