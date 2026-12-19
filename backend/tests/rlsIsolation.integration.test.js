@@ -30,11 +30,11 @@ test("RLS prevents cross-school reads and writes for the runtime database role",
     await app.connect();
 
     const firstSchool = await owner.query(
-      'INSERT INTO "School" ("name", "country") VALUES ($1, $2) RETURNING "id"',
+      'INSERT INTO "School" ("name", "country", "updatedAt") VALUES ($1, $2, NOW()) RETURNING "id"',
       [`RLS test one ${suffix}`, "NG"],
     );
     const secondSchool = await owner.query(
-      'INSERT INTO "School" ("name", "country") VALUES ($1, $2) RETURNING "id"',
+      'INSERT INTO "School" ("name", "country", "updatedAt") VALUES ($1, $2, NOW()) RETURNING "id"',
       [`RLS test two ${suffix}`, "NG"],
     );
     schoolOneId = firstSchool.rows[0].id;

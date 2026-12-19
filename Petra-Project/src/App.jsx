@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
-import { Bell, BookOpen, CalendarDays, CheckCircle2, Download, FileText, MessageSquare, School, Moon, Sun } from "lucide-react";
+import { School, Moon, Sun } from "lucide-react";
 import Navbar from "./Pages/components/Navbar";
 import Footer from "./Pages/components/Footer";
 import { SidebarNav } from "./Pages/DashboardLayout/SidebarNav";
@@ -11,6 +11,7 @@ import PageLoadingFallback from "./components/PageLoadingFallback/PageLoadingFal
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 import { UserContext } from "./context/UserContext";
 import { applyTheme, getInitialTheme, THEME_CHANGE_EVENT } from "./utils/theme.js";
+import { getDashboardPathForRole, normalizeRole } from "./utils/roleAccess";
 import "./Styles/DashBoardLayout/SidebarNav.css";
 import "./Styles/DashBoardLayout/AdminDashboardPolish.css";
 import "./components/dashboard/dashboard.css";
@@ -70,7 +71,6 @@ const ProfilePage = lazy(() => import("./Pages/DashboardLayout/pages/setup/Profi
 const SessionsPage = lazy(() => import("./Pages/DashboardLayout/pages/setup/SessionsPage"));
 const ClassesPage = lazy(() => import("./Pages/DashboardLayout/pages/setup/ClassesPage"));
 const SubjectsPage = lazy(() => import("./Pages/DashboardLayout/pages/setup/SubjectsPage"));
-const AcademicsPage = lazy(() => import("./Pages/DashboardLayout/pages/AcademicsPage"));
 const TimetablePage = lazy(() => import("./Pages/DashboardLayout/pages/academics/TimetablePage"));
 const BusPage = lazy(() => import("./Pages/DashboardLayout/pages/academics/BusPage"));
 const AttendancePage = lazy(() => import("./Pages/DashboardLayout/pages/academics/AttendancePage"));
@@ -221,6 +221,18 @@ function DashboardLay() {
 
   if (!authReady) return null;
   if (!userInfo?.email) return <Navigate to="/signin" replace />;
+  const role = normalizeRole(userInfo?.role);
+  const staffRole = ["teacher", "staff"].includes(role);
+  const portalRole = ["parent", "student"].includes(role);
+  const principalRole = role === "principal";
+  const superAdminRole = role === "super_admin";
+  const wrongWorkspace =
+    (location.pathname.startsWith("/dashboard") && !principalRole && !superAdminRole) ||
+    (location.pathname.startsWith("/staff") && !staffRole) ||
+    (location.pathname.startsWith("/portal") && !portalRole);
+  if (wrongWorkspace) {
+    return <Navigate to={getDashboardPathForRole(role)} replace />;
+  }
   return (
     <div className={`dashboard-shell${isAdminWorkspace ? " admin-workspace" : ""}`}>
       <div className={`dashboard-sidebar${collapsed ? " is-collapsed" : ""}${mobileOpen ? " mobile-open" : ""}`}>
@@ -333,7 +345,7 @@ function App() {
               <Route path="/dashboard/students/enrollment/create" element={<EnrollmentCreatePage />} />
               <Route path="/dashboard/students/parents" element={<ParentsPage />} />
               <Route path="/dashboard/students/gate" element={<GatePage />} />
-              <Route path="/dashboard/academics" element={<AcademicsPage />} />
+              <Route path="/dashboard/academics" element={<SessionsPage />} />
               <Route path="/dashboard/academics/timetable" element={<TimetablePage />} />
               <Route path="/dashboard/academics/bus" element={<BusPage />} />
               <Route path="/dashboard/academics/attendance" element={<AttendancePage />} />
@@ -395,56 +407,26 @@ function App() {
                 path="/portal/attendance"
                 element={parentSection({
                   title: "Attendance Summary",
-                  description: "See how each child is doing in terms of punctuality and school presence.",
-                  heroTitle: "Attendance at a glance",
-                  heroDescription: "A healthy attendance record is visible right away for both children.",
-                  heroChips: ["92% so far", "2 late arrivals", "3 absences"],
-                  summaryCards: [
-                    { icon: CalendarDays, label: "Present", value: "92%", meta: "This term", tone: "tone-blue" },
-                    { icon: CheckCircle2, label: "Late", value: "2", meta: "This week", tone: "tone-teal" },
-                    { icon: FileText, label: "Absence", value: "3", meta: "Recorded this month", tone: "tone-rose" },
-                  ],
-                  sections: [
-                    {
-                      title: "Attendance record",
-                      items: [
-                        { title: "Ayo Ogunleye", meta: "Present on 18 of 20 days", value: "90%" },
-                        { title: "Tolu Ogunleye", meta: "Present on 17 of 20 days", value: "85%" },
-                      ],
-                    },
-                  ],
-                  actions: [
-                    { icon: FileText, title: "Download attendance", meta: "Save a printable overview" },
-                    { icon: Bell, title: "Set reminder", meta: "Get a weekly attendance note" },
-                  ],
+                  description: "Attendance records are loaded only from the authenticated child’s school.",
+                  heroTitle: "Attendance unavailable",
+                  heroDescription: "No live attendance feed is connected to this route.",
+                  heroChips: [],
+                  summaryCards: [],
+                  sections: [],
+                  actions: [],
                 })}
               />
               <Route
                 path="/portal/results"
                 element={parentSection({
                   title: "Latest Results",
-                  description: "Track the most recent assessment outcomes and academic growth.",
-                  heroTitle: "Academic updates",
-                  heroDescription: "Review recent scores before the next parent-teacher conversation.",
-                  heroChips: ["English 81%", "Math 74%", "Biology 79%"],
-                  summaryCards: [
-                    { icon: FileText, label: "English", value: "81%", meta: "Excellent comprehension", tone: "tone-blue" },
-                    { icon: BookOpen, label: "Mathematics", value: "74%", meta: "Needs revision", tone: "tone-teal" },
-                    { icon: School, label: "Biology", value: "79%", meta: "Strong practical work", tone: "tone-rose" },
-                  ],
-                  sections: [
-                    {
-                      title: "Recent scores",
-                      items: [
-                        { title: "English", meta: "Ayo improved in comprehension", value: "81%" },
-                        { title: "Science", meta: "Tolu completed practicals", value: "76%" },
-                      ],
-                    },
-                  ],
-                  actions: [
-                    { icon: Download, title: "Download report card", meta: "Keep a copy for your records" },
-                    { icon: MessageSquare, title: "Talk to teacher", meta: "Ask for support tips" },
-                  ],
+                  description: "Results are loaded only from published records for authenticated linked children.",
+                  heroTitle: "Results unavailable",
+                  heroDescription: "No live results feed is connected to this route.",
+                  heroChips: [],
+                  summaryCards: [],
+                  sections: [],
+                  actions: [],
                 })}
               />
               <Route

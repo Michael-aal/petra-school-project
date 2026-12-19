@@ -1,13 +1,46 @@
+import { useEffect, useState } from "react";
 import { ArrowRight, ClipboardCheck, FileCheck2, MonitorPlay, ShieldCheck } from "lucide-react";
+import { adminApi } from "../../../services/adminApi";
 import "./page-styles/ExaminationPage.css";
 
-const highlights = [
-  { label: "Active CBT exams", value: "4", icon: MonitorPlay, tone: "tone-blue" },
-  { label: "Results ready", value: "92%", icon: ClipboardCheck, tone: "tone-teal" },
-  { label: "Report cards", value: "11", icon: FileCheck2, tone: "tone-rose" },
-];
-
 export default function ExaminationPage() {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [results, setResults] = useState([]);
+  const [reportCardCount, setReportCardCount] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      adminApi.results({ limit: 100 }),
+      adminApi.reportCards({ limit: 100 }),
+    ])
+      .then(([resultData, reportData]) => {
+        if (!active) return;
+        setResults(resultData.data?.results || []);
+        setReportCardCount(Array.isArray(reportData.data) ? reportData.data.length : 0);
+        setError("");
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        setError(requestError.message || "Unable to load examination data.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const completedResults = results.filter((item) => item.resultState === "completed").length;
+  const pendingResults = results.filter((item) => item.resultState === "pending").length;
+  const highlights = [
+    { label: "Completed results", value: loading ? "..." : String(completedResults), icon: ClipboardCheck, tone: "tone-teal" },
+    { label: "Pending attempts", value: loading ? "..." : String(pendingResults), icon: MonitorPlay, tone: "tone-blue" },
+    { label: "Report cards", value: loading ? "..." : String(reportCardCount), icon: FileCheck2, tone: "tone-rose" },
+  ];
+
   return (
     <div className="dashboard-home examination-page">
       <section className="dashboard-home-header">
@@ -36,6 +69,7 @@ export default function ExaminationPage() {
           );
         })}
       </section>
+      {error && <div className="alert alert-error" role="alert">{error}</div>}
 
       <section className="dashboard-home-content">
         <article className="dashboard-home-panel">
