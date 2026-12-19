@@ -1,9 +1,9 @@
 -- Restore the timetable relation omitted by the intentionally skipped
 -- historical 20260911070535_add_admin_user_relation migration.
 --
--- Existing entries predate the Timetable relation, so preserve them by
--- assigning them to an existing timetable for their school or creating one
--- default timetable per school before making the relation required.
+-- Existing entries are assigned to a dedicated recovery timetable per school.
+-- This avoids attaching legacy entries to an unrelated timetable that may
+-- already represent a specific academic schedule.
 
 ALTER TABLE "TimetableEntry"
   ADD COLUMN IF NOT EXISTS "timetableId" TEXT;
@@ -17,9 +17,9 @@ INSERT INTO "Timetable" (
   "updatedAt"
 )
 SELECT
-  'legacy-' || md5(random()::text || clock_timestamp()::text || schools."schoolId"::text),
+  'legacy-' || md5('timetable-entry-recovery:' || schools."schoolId"::text),
   schools."schoolId",
-  'Default Timetable',
+  'Recovered Timetable Entries',
   'Automatically created to retain timetable entries created before timetable grouping was introduced.',
   CURRENT_TIMESTAMP,
   CURRENT_TIMESTAMP
@@ -32,6 +32,7 @@ WHERE NOT EXISTS (
   SELECT 1
   FROM "Timetable" AS existing
   WHERE existing."schoolId" = schools."schoolId"
+    AND existing."name" = 'Recovered Timetable Entries'
 );
 
 UPDATE "TimetableEntry" AS entry
@@ -39,6 +40,7 @@ SET "timetableId" = (
   SELECT timetable."id"
   FROM "Timetable" AS timetable
   WHERE timetable."schoolId" = entry."schoolId"
+    AND timetable."name" = 'Recovered Timetable Entries'
   ORDER BY timetable."createdAt" ASC, timetable."id" ASC
   LIMIT 1
 )
@@ -51,7 +53,7 @@ BEGIN
     FROM "TimetableEntry"
     WHERE "timetableId" IS NULL
   ) THEN
-    RAISE EXCEPTION 'Cannot enforce TimetableEntry.timetableId: one or more entries could not be assigned to a timetable.';
+    RAISE EXCEPTION 'Cannot enforce TimetableEntry.timetableId: one or more entries could not be assigned to a recovery timetable.';
   END IF;
 END $$;
 
