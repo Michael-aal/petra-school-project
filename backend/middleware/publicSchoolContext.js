@@ -6,8 +6,8 @@ const parseSchoolId = (value) => {
   return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
 };
 
-// Public application submissions use signed school links. Legacy schoolId
-// support remains for existing integrations while new portal links use tokens.
+// Public application submissions use signed school links. Authenticated
+// school-scoped users may also submit on behalf of their selected school.
 export const requirePublicSchoolContext = (source = "body", expectedType = null) => async (req, res, next) => {
   const token = req[source]?.applicationToken || req.params?.token || req.query?.token;
   const tokenContext = token ? verifyApplicationLinkToken(token, expectedType) : null;
@@ -15,12 +15,25 @@ export const requirePublicSchoolContext = (source = "body", expectedType = null)
     return res.status(403).json({ success: false, message: "This application link is invalid or has the wrong application type." });
   }
 
-  const requestedSchoolId = tokenContext?.schoolId || (req.user ? parseSchoolId(req.user.schoolId || req.schoolId || req[source]?.schoolId) : (!expectedType ? parseSchoolId(req[source]?.schoolId) : null));
-  if (!requestedSchoolId) {
-    return res.status(400).json({ success: false, message: "Open this form using the school's official application link." });
+  const authenticatedSchoolId = req.user
+    ? parseSchoolId(req.schoolId ?? req.user.schoolId ?? req.user.selectedSchoolId)
+    : null;
+
+  // For typed public application routes, never trust a caller-supplied body
+  // schoolId as a substitute for the signed link or trusted auth context.
+  if (expectedType && !tokenContext && !authenticatedSchoolId) {
+    return res.status(403).json({ success: false, message: "Open this form using the school's official application link." });
   }
 
-  if (!tokenContext && req.user && req.schoolId && Number(req.schoolId) !== requestedSchoolId) {
+  const requestedSchoolId = tokenContext?.schoolId
+    || authenticatedSchoolId
+    || (!expectedType ? parseSchoolId(req[source]?.schoolId) : null);
+
+  if (!requestedSchoolId) {
+    return res.status(400).json({ success: false, message: "A valid school context is required." });
+  }
+
+  if (!tokenContext && authenticatedSchoolId && Number(authenticatedSchoolId) !== requestedSchoolId) {
     return res.status(403).json({ success: false, message: "The requested school does not match your account." });
   }
 
@@ -30,10 +43,6 @@ export const requirePublicSchoolContext = (source = "body", expectedType = null)
   });
   if (!school) {
     return res.status(404).json({ success: false, message: "The selected school is not available." });
-  }
-
-  if (expectedType && tokenContext && tokenContext.type !== expectedType) {
-    return res.status(403).json({ success: false, message: "This link is not valid for this application form." });
   }
 
   req.schoolId = school.id;
