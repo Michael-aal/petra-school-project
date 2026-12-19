@@ -148,7 +148,9 @@ export const teacherApplicationService = {
     `;
     if (duplicate.length) throw Object.assign(new Error("An active teacher application already exists for this email address."), { statusCode: 409 });
 
-    const submissionData = JSON.stringify(payload);
+    const storedPayload = { ...payload };
+    delete storedPayload.applicationToken;
+    const submissionData = JSON.stringify(storedPayload);
     const supportingDocuments = JSON.stringify(payload.supportingDocuments || []);
     const references = JSON.stringify(payload.references || []);
 
