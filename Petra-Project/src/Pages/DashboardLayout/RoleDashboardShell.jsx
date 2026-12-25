@@ -53,7 +53,7 @@ const roleHighlights = {
 export default function RoleDashboardShell({ role }) {
   const { userInfo } = useContext(UserContext);
   const location = useLocation();
-  const roleBase = getDashboardRoleBase(location.pathname) || role;
+  const roleBase = (role === "student" && location.pathname.startsWith("/student") ? "student" : getDashboardRoleBase(location.pathname)) || role;
   const config = getDashboardConfigForRole(roleBase);
   const pageConfig = getDashboardPageConfig(roleBase, location.pathname);
   const firstName = getFirstName(userInfo) || "User";
