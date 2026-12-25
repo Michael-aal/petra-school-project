@@ -12,6 +12,7 @@ import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 import { UserContext } from "./context/UserContext";
 import { applyTheme, getInitialTheme, THEME_CHANGE_EVENT } from "./utils/theme.js";
 import { getDashboardPathForRole, normalizeRole } from "./utils/roleAccess";
+import "./Styles/PublicSite.css";
 import "./Styles/DashBoardLayout/SidebarNav.css";
 import "./Styles/DashBoardLayout/AdminDashboardPolish.css";
 import "./components/dashboard/dashboard.css";
@@ -153,13 +154,13 @@ function StandaloneThemeToggle() {
 
 function PublicLayout() {
   return (
-    <>
+    <div className="public-site">
       <Navbar />
       <Suspense fallback={<PageLoadingFallback message="Loading page..." />}>
         <Outlet />
       </Suspense>
       <Footer />
-    </>
+    </div>
   );
 }
 
