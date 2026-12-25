@@ -320,7 +320,14 @@ const prisma = new Proxy(globalPrisma, {
     }
 
     if (TENANT_RAW_OPERATIONS.has(property)) {
-      return (...args) => runTenantTransaction((transaction) => transaction[property](...args));
+      return (...args) => {
+        const tenant = Number(store?.schoolId);
+        if (store?.skipTenant || !Number.isInteger(tenant) || tenant <= 0) {
+          return basePrisma[property](...args);
+        }
+
+        return runTenantTransaction((transaction) => transaction[property](...args));
+      };
     }
 
     const value = Reflect.get(target, property, receiver);
