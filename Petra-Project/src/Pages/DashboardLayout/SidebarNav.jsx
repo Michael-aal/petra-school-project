@@ -18,7 +18,7 @@ const navGroups = [
   { label:"Examination", icon:FileText, children:[{label:"CBT",icon:ClipboardList,href:"/dashboard/examination/cbt"},{label:"Results",icon:BarChart2,href:"/dashboard/examination/results"},{label:"Report Cards",icon:FileText,href:"/dashboard/examination/reports"}] },
   { label:"Staff", icon:UserCog, children:[{label:"Teachers",icon:UserCog,href:"/dashboard/staff/teachers"},{label:"Teacher Applications",icon:BriefcaseBusiness,href:"/dashboard/staff/management?view=applications"},{label:"Admins",icon:UserCog,href:"/dashboard/staff/admins"},{label:"Staff Management",icon:UserCog,href:"/dashboard/staff/management"},{label:"Attendance",icon:ClipboardCheck,href:"/dashboard/staff/attendance"}] },
   { label:"Finance", icon:CreditCard, children:[{label:"Payments",icon:CreditCard,href:"/dashboard/finance/payments"},{label:"Invoices",icon:Receipt,href:"/dashboard/finance/invoices"},{label:"Extra Fees",icon:PlusCircle,href:"/dashboard/finance/extra-fees"},{label:"Wallet",icon:Wallet,href:"/dashboard/finance/wallet"},{label:"FlexPay",icon:Wallet,href:"/dashboard/finance/flexpay"},{label:"Cashflow",icon:TrendingUp,href:"/dashboard/finance/cashflow"}] },
-  { label:"Communication", icon:Bell, children:[{label:"Notifications",icon:Bell,href:"/dashboard/communication/notifications"},{label:"Announcements",icon:Bell,href:"/dashboard/communication/announcements"},{label:"Messages",icon:MessageSquare,href:"/dashboard/communication/messages"},{label:"Support",icon:HelpCircle,href:"/dashboard/communication/support"}] },
+  { label:"Communication", icon:Bell, children:[{label:"Notifications",icon:Bell,href:"/dashboard/communication/notifications"},{label:"Announcements",icon:Bell,href:"/dashboard/communication/announcements"},{label:"Messages",icon:MessageSquare,href:"/dashboard/communication/messages"},{label:"Support",icon:HelpCircle,href:"/portal/support"}] },
   { label:"Links", icon:ShieldCheck, href:"/dashboard/students/parent-links" }, { label:"Settings", icon:Settings, href:"/dashboard/settings" },
 ];
 
@@ -34,7 +34,7 @@ const staffNavGroups = [
     {label:"Notifications",icon:Bell,href:"/staff/notifications"},
     {label:"Announcements",icon:Megaphone,href:"/staff/announcements"},
     {label:"Messages",icon:MessageSquare,href:"/staff/messages"},
-    {label:"Support",icon:HelpCircle,href:"/dashboard/communication/support"},
+    {label:"Support",icon:HelpCircle,href:"/staff/support"},
   ]},
   {label:"Profile",icon:UserCog,href:"/staff/profile"},
   {label:"Settings",icon:Settings,href:"/staff/settings"},
@@ -42,6 +42,21 @@ const staffNavGroups = [
 ];
 const portalNavGroups = [
   {label:"Nuvora",icon:UserRound,href:"/portal/ask-nuvora"},{label:"Dashboard",icon:LayoutDashboard,href:"/portal/dashboard"},{label:"Attendance",icon:ClipboardCheck,href:"/portal/attendance"},{label:"Results",icon:FileText,href:"/portal/results"},{label:"Assignments",icon:ClipboardList,href:"/portal/assignments"},{label:"Fees",icon:CreditCard,href:"/portal/fees"},{label:"Announcements",icon:Megaphone,href:"/portal/announcements"},{label:"Messages",icon:MessageSquare,href:"/portal/messages"},{label:"Support",icon:HelpCircle,href:"/dashboard/communication/support"},{label:"Downloads",icon:Download,href:"/portal/downloads"},{label:"Profile",icon:UserCog,href:"/portal/profile"},{label:"Settings",icon:Settings,href:"/portal/settings"},{label:"Logout",icon:LogOut,href:"/signin"},
+];
+
+const studentNavGroups = [
+  {label:"Dashboard",icon:LayoutDashboard,href:"/student/dashboard"},
+  {label:"My Subjects",icon:BookOpen,href:"/student/subjects"},
+  {label:"Assignments",icon:ClipboardList,href:"/student/assignments"},
+  {label:"Attendance",icon:ClipboardCheck,href:"/student/attendance"},
+  {label:"Results",icon:FileText,href:"/student/results"},
+  {label:"Report Cards",icon:FileText,href:"/student/report-cards"},
+  {label:"Announcements",icon:Megaphone,href:"/student/announcements"},
+  {label:"Messages",icon:MessageSquare,href:"/student/messages"},
+  {label:"Support",icon:HelpCircle,href:"/student/support"},
+  {label:"Profile",icon:UserCog,href:"/student/profile"},
+  {label:"Settings",icon:Settings,href:"/student/settings"},
+  {label:"Logout",icon:LogOut,href:"/signin"},
 ];
 
 const normalizeRole = (role) => String(role || "").toLowerCase().replace(/\s+/g, "_");
@@ -76,9 +91,9 @@ export function SidebarNav({onNavigate,collapsed=false,onClose}) {
   const isStaffRole=["staff","teacher","teacher_staff"].includes(normalizedRole);
   const isParentRole=normalizedRole==="parent";
   const isStudentRole=normalizedRole==="student";
-  const isPortalRole=isParentRole||isStudentRole;
-  // Keep the original Petra school navigation for every school-admin workspace.
-  const navItems=isStaffRole?staffNavGroups:isPortalRole?portalNavGroups:(location.pathname.startsWith("/staff")?staffNavGroups:location.pathname.startsWith("/portal")?portalNavGroups:navGroups);
+  const isPortalRole=isParentRole;
+  // Each account type receives only the navigation for its own workspace.
+  const navItems=isStaffRole?staffNavGroups:isParentRole?portalNavGroups:isStudentRole?studentNavGroups:(location.pathname.startsWith("/staff")?staffNavGroups:location.pathname.startsWith("/portal")?portalNavGroups:location.pathname.startsWith("/student")?studentNavGroups:navGroups);
   const [openGroups,setOpenGroups]=useState(()=>{const initial={}; navItems.forEach((group)=>{if(group.children?.some((child)=>location.pathname.startsWith(child.href.split("?")[0])))initial[group.label]=true;}); return initial;});
   useEffect(() => {
     const activeGroup = navItems.find((group) => group.children?.some((child) => location.pathname.startsWith(child.href.split("?")[0])));
@@ -118,7 +133,7 @@ export function SidebarNav({onNavigate,collapsed=false,onClose}) {
   const handleLogout=async()=>{try{await authApi.logout();}catch{}finally{try{window.sessionStorage.removeItem("petra_user_info");}catch{}try{window.localStorage.removeItem("petra_user_info");}catch{}try{setUserInfo(normalizeUser({}));}catch{}navigate("/signin",{replace:true});}};
   const workspaceItems=navItems.filter((item)=>!["Nuvora","Links","Settings","Logout"].includes(item.label));
   const utilityItems=navItems.filter((item)=>["Links","Settings","Logout"].includes(item.label));
-  const assistantHref=isStaffRole?"/staff/ask-nuvora":isPortalRole?"/portal/ask-nuvora":"/dashboard/ask-nuvora";
+  const assistantHref=isStaffRole?"/staff/ask-nuvora":isParentRole?"/portal/ask-nuvora":isStudentRole?"/student/ask-nuvora":"/dashboard/ask-nuvora";
   const renderAttention = (label, href) => badgeFor(label, href) ? <span aria-label={`Unread ${label}`} title={`Unread ${label}`} style={attentionDotStyle}/> : null;
 
   const renderNavItem=(item)=>{
