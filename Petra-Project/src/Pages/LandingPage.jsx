@@ -300,35 +300,94 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="landing-showcase-section">
-        <div className="landing-showcase-inner">
-          <div className="showcase-copy">
-            <p className="landing-kicker">Clarity you can act on</p>
-            <h2>Less time searching. More time moving your school forward.</h2>
-            <p>Keep important academic, administrative and financial information within reach. Nuvora is designed to help teams understand what is happening and take the next step with confidence.</p>
-            <div className="showcase-checks">
-              <span><Check size={16} /> Clear, role-based workspaces</span>
-              <span><Check size={16} /> Connected school workflows</span>
-              <span><Check size={16} /> Responsive across devices</span>
-            </div>
-            <NavLink to="/solution" className="showcase-link">Explore Nuvora solutions <ArrowRight size={16} /></NavLink>
-          </div>
-          <div className="showcase-visual">
-            <div className="showcase-visual-top"><span className="showcase-mark">N</span></div><b>Nuvora workspace</b><span className="showcase-status"><i /> Organized</span></div>
-            <div className="showcase-stat-row">
-              <div><span>Academic records</span><b><BookOpen size={16} /> Connected</b></div>
-              <div><span>School operations</span><b><LayoutDashboard size={16} /> In one place</b></div>
-            </div>
-            <div className="showcase-table">
-              <div className="showcase-table-head"><b>School activity</b><span>Workspace overview</span></div>
-              <div className="showcase-table-row"><i className="table-icon table-icon-blue"><ClipboardCheck size={15} /></i><span><b>Academic progress</b><small>Attendance, assessments and results</small></span><em>Academics</em></div>
-              <div className="showcase-table-row"><i className="table-icon table-icon-violet"><Users size={15} /></i><span><b>People and records</b><small>Students, staff and families</small></span><em>Community</em></div>
-              <div className="showcase-table-row"><i className="table-icon table-icon-cyan"><CreditCard size={15} /></i><span><b>Financial activity</b><small>Fees, invoices and payments</small></span><em>Finance</em></div>
-            </div>
-            <div className="showcase-footnote"><ShieldCheck size={14} /> Built around clear access and connected workflows</div>
-          </div>
+<section className="landing-showcase-section">
+  <div className="landing-showcase-inner">
+    <div className="showcase-copy">
+      <p className="landing-kicker">Clarity you can act on</p>
+      <h2>Less time searching. More time moving your school forward.</h2>
+      <p>
+        Keep important academic, administrative and financial information
+        within reach. Nuvora is designed to help teams understand what is
+        happening and take the next step with confidence.
+      </p>
+
+      <div className="showcase-checks">
+        <span><Check size={16} /> Clear, role-based workspaces</span>
+        <span><Check size={16} /> Connected school workflows</span>
+        <span><Check size={16} /> Responsive across devices</span>
+      </div>
+
+      <NavLink to="/solution" className="showcase-link">
+        Explore Nuvora solutions <ArrowRight size={16} />
+      </NavLink>
+    </div>
+
+    <div className="showcase-visual">
+      <div className="showcase-visual-top">
+        <span className="showcase-mark">N</span>
+      </div>
+
+      <b>Nuvora workspace</b>
+      <span className="showcase-status"><i /> Organized</span>
+
+      <div className="showcase-stat-row">
+        <div>
+          <span>Academic records</span>
+          <b><BookOpen size={16} /> Connected</b>
         </div>
-      </section>
+        <div>
+          <span>School operations</span>
+          <b><LayoutDashboard size={16} /> In one place</b>
+        </div>
+      </div>
+
+      <div className="showcase-table">
+        <div className="showcase-table-head">
+          <b>School activity</b>
+          <span>Workspace overview</span>
+        </div>
+
+        <div className="showcase-table-row">
+          <i className="table-icon table-icon-blue">
+            <ClipboardCheck size={15} />
+          </i>
+          <span>
+            <b>Academic progress</b>
+            <small>Attendance, assessments and results</small>
+          </span>
+          <em>Academics</em>
+        </div>
+
+        <div className="showcase-table-row">
+          <i className="table-icon table-icon-violet">
+            <Users size={15} />
+          </i>
+          <span>
+            <b>People and records</b>
+            <small>Students, staff and families</small>
+          </span>
+          <em>Community</em>
+        </div>
+
+        <div className="showcase-table-row">
+          <i className="table-icon table-icon-cyan">
+            <CreditCard size={15} />
+          </i>
+          <span>
+            <b>Financial activity</b>
+            <small>Fees, invoices and payments</small>
+          </span>
+          <em>Finance</em>
+        </div>
+      </div>
+
+      <div className="showcase-footnote">
+        <ShieldCheck size={14} />
+        Built around clear access and connected workflows
+      </div>
+    </div>
+  </div>
+</section>
 
       <section className="landing-section trust-section">
         <div className="trust-panel">
