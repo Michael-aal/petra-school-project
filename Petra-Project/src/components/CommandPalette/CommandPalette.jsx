@@ -58,7 +58,7 @@ export default function CommandPalette({ isOpen, onClose, role = "principal" }) 
   const listRef = useRef(null);
   const navigate = useNavigate();
 
-  const normalizedRole = String(role || "").toLowerCase().replace(/[\\s-]+/g, "_");
+  const normalizedRole = String(role || "").toLowerCase().replace(/[\s-]+/g, "_");
   const roleItems = normalizedRole === "principal" || normalizedRole === "admin"
     ? commandItems
     : normalizedRole === "teacher" || normalizedRole === "staff"
