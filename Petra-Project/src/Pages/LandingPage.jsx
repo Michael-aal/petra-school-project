@@ -152,7 +152,7 @@ function DashboardPreview() {
       <div className="preview-window">
         <div className="preview-window-top">
           <div className="preview-window-brand">
-            <span className="preview-logo">P</span>
+            <span className="preview-logo">N</span>
             <b>Nuvora</b>
           </div>
           <div className="preview-window-actions"><i /><i /><i /></div>
@@ -314,7 +314,7 @@ export default function LandingPage() {
             <NavLink to="/solution" className="showcase-link">Explore Nuvora solutions <ArrowRight size={16} /></NavLink>
           </div>
           <div className="showcase-visual">
-            <div className="showcase-visual-top"><span className="showcase-mark">P</span><b>Nuvora workspace</b><span className="showcase-status"><i /> Organized</span></div>
+            <div className="showcase-visual-top"><span className="showcase-mark">N</span></div><b>Nuvora workspace</b><span className="showcase-status"><i /> Organized</span></div>
             <div className="showcase-stat-row">
               <div><span>Academic records</span><b><BookOpen size={16} /> Connected</b></div>
               <div><span>School operations</span><b><LayoutDashboard size={16} /> In one place</b></div>
