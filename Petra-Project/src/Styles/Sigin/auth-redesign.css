@@ -83,6 +83,7 @@ html[data-theme="dark"] .auth-page{--auth-canvas:#030914;--auth-white:#091a33;--
 html[data-theme="dark"] .auth-shell{background:#061226;border-color:#1c385b;box-shadow:0 20px 55px rgba(0,0,0,.3)}
 html[data-theme="dark"] .auth-form{background:#091a33;border-color:#1c385b;box-shadow:none}
 html[data-theme="dark"] .auth-brand,html[data-theme="dark"] .auth-form-header h2,html[data-theme="dark"] .auth-field>span{color:#f4f8ff}
+html[data-theme="dark"] .auth-page :is(h1,h2,h3,h4,h5,h6){color:#f4f8ff!important}
 html[data-theme="dark"] .auth-brand-sub,html[data-theme="dark"] .auth-form-header p,html[data-theme="dark"] .auth-switch,html[data-theme="dark"] .auth-copyright,html[data-theme="dark"] .auth-footnote{color:#b4c5dc}
 html[data-theme="dark"] .auth-input-wrap{background:#061226;border-color:#294b73}
 html[data-theme="dark"] .auth-input-wrap input,html[data-theme="dark"] .auth-input-wrap select,html[data-theme="dark"] .auth-input-wrap textarea{color:#f4f8ff}
