@@ -26,6 +26,11 @@ const quickStatsByRole = {
     { icon: BookOpen, label: "Subjects", value: "8" },
     { icon: CheckCircle2, label: "Attendance", value: "98%" },
   ],
+  student: [
+    { icon: BookOpen, label: "Subjects", value: "—" },
+    { icon: ClipboardList, label: "Assignments", value: "—" },
+    { icon: CheckCircle2, label: "Attendance", value: "—" },
+  ],
 };
 
 const roleHighlights = {
@@ -46,6 +51,15 @@ const roleHighlights = {
     "Fee Status",
     "School Announcements",
     "Notifications",
+    "Upcoming Events",
+  ],
+  student: [
+    "Attendance Summary",
+    "Recent Results",
+    "Upcoming Assignments",
+    "My Subjects",
+    "School Announcements",
+    "Messages",
     "Upcoming Events",
   ],
 };
