@@ -41,7 +41,7 @@ const staffNavGroups = [
   {label:"Logout",icon:LogOut,href:"/signin"},
 ];
 const portalNavGroups = [
-  {label:"Nuvora",icon:UserRound,href:"/portal/ask-nuvora"},{label:"Dashboard",icon:LayoutDashboard,href:"/portal/dashboard"},{label:"Attendance",icon:ClipboardCheck,href:"/portal/attendance"},{label:"Results",icon:FileText,href:"/portal/results"},{label:"Assignments",icon:ClipboardList,href:"/portal/assignments"},{label:"Fees",icon:CreditCard,href:"/portal/fees"},{label:"Announcements",icon:Megaphone,href:"/portal/announcements"},{label:"Messages",icon:MessageSquare,href:"/portal/messages"},{label:"Support",icon:HelpCircle,href:"/dashboard/communication/support"},{label:"Downloads",icon:Download,href:"/portal/downloads"},{label:"Profile",icon:UserCog,href:"/portal/profile"},{label:"Settings",icon:Settings,href:"/portal/settings"},{label:"Logout",icon:LogOut,href:"/signin"},
+  {label:"Nuvora",icon:UserRound,href:"/portal/ask-nuvora"},{label:"Dashboard",icon:LayoutDashboard,href:"/portal/dashboard"},{label:"Attendance",icon:ClipboardCheck,href:"/portal/attendance"},{label:"Results",icon:FileText,href:"/portal/results"},{label:"Assignments",icon:ClipboardList,href:"/portal/assignments"},{label:"Fees",icon:CreditCard,href:"/portal/fees"},{label:"Announcements",icon:Megaphone,href:"/portal/announcements"},{label:"Messages",icon:MessageSquare,href:"/portal/messages"},{label:"Support",icon:HelpCircle,href:"/portal/support"},{label:"Downloads",icon:Download,href:"/portal/downloads"},{label:"Profile",icon:UserCog,href:"/portal/profile"},{label:"Settings",icon:Settings,href:"/portal/settings"},{label:"Logout",icon:LogOut,href:"/signin"},
 ];
 
 const studentNavGroups = [
