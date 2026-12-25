@@ -92,7 +92,6 @@ export function SidebarNav({onNavigate,collapsed=false,onClose}) {
   const isStaffRole=["staff","teacher","teacher_staff"].includes(normalizedRole);
   const isParentRole=normalizedRole==="parent";
   const isStudentRole=normalizedRole==="student";
-  const isPortalRole=isParentRole;
   // Each account type receives only the navigation for its own workspace.
   const navItems=isStaffRole?staffNavGroups:isParentRole?portalNavGroups:isStudentRole?studentNavGroups:(location.pathname.startsWith("/staff")?staffNavGroups:location.pathname.startsWith("/portal")?portalNavGroups:location.pathname.startsWith("/student")?studentNavGroups:navGroups);
   const [openGroups,setOpenGroups]=useState(()=>{const initial={}; navItems.forEach((group)=>{if(group.children?.some((child)=>location.pathname.startsWith(child.href.split("?")[0])))initial[group.label]=true;}); return initial;});
