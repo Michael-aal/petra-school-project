@@ -20,6 +20,7 @@ import {
   Clock,
   Layers,
   HelpCircle,
+  MessageSquare,
   Building2
 } from "lucide-react";
 import "./CommandPalette.css";
