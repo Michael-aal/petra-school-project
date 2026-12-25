@@ -771,3 +771,54 @@
     height: 36px;
   }
 }
+
+
+/* Petra admin topbar: explicit dark surfaces for its scoped component tree.
+   Keep these selectors local so the legacy public navbar is unaffected. */
+html[data-theme="dark"] .tn-root {
+  --tn-bar-bg: #061226;
+  --tn-btn-bg: #112b50;
+  --tn-btn-bg-hover: #16365f;
+  --tn-border: #1c385b;
+  --tn-icon: #eaf3ff;
+  --tn-text: #f4f8ff;
+  --tn-text-2: #b4c5dc;
+  --tn-text-muted: #8fa8c8;
+  background: var(--tn-bar-bg) !important;
+  color: var(--tn-text) !important;
+  border-bottom-color: var(--tn-border) !important;
+}
+html[data-theme="dark"] .tn-root :is(.tn-btn, .tn-profile-btn, .tn-dropdown-panel,
+  .tn-notice, .tn-menu-item, .tn-x-btn, .tn-text-btn) {
+  color: var(--tn-text) !important;
+  border-color: var(--tn-border) !important;
+}
+html[data-theme="dark"] .tn-root :is(.tn-btn, .tn-profile-btn, .tn-notice, .tn-menu-item, .tn-x-btn) {
+  background-color: var(--tn-btn-bg) !important;
+}
+html[data-theme="dark"] .tn-root .tn-dropdown-panel {
+  background: var(--tn-bar-bg) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .32) !important;
+}
+html[data-theme="dark"] .tn-root :is(.tn-panel-head, .tn-panel-footer, .tn-menu-divider) {
+  border-color: var(--tn-border) !important;
+}
+html[data-theme="dark"] .tn-root :is(.tn-greeting__line, .tn-greeting__line strong,
+  .tn-panel-head strong, .tn-notice__copy strong, .tn-menu-item, .tn-profile-copy strong) {
+  color: var(--tn-text) !important;
+}
+html[data-theme="dark"] .tn-root :is(.tn-date, .tn-panel-head span, .tn-notice__copy span,
+  .tn-profile-copy small, .tn-notice__copy small) {
+  color: var(--tn-text-2) !important;
+}
+html[data-theme="dark"] .tn-root :is(.tn-btn, .tn-profile-btn, .tn-notice, .tn-menu-item):hover {
+  background-color: var(--tn-btn-bg-hover) !important;
+}
+html[data-theme="dark"] .tn-root .tn-avatar {
+  background: #173d70 !important;
+  color: #f4f8ff !important;
+}
+html[data-theme="dark"] .tn-root :is(button, a):focus-visible {
+  outline-color: #78b5ff !important;
+  outline-offset: 3px;
+}
