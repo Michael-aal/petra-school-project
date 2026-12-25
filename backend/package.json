@@ -37,7 +37,7 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.0",
     "@prisma/client": "^7.9.0",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "bcrypt": "^6.0.0",
     "bullmq": "^6.3.4",
     "compression": "^1.8.2",
@@ -80,7 +80,7 @@
   },
   "overrides": {
     "deepmerge-ts": "^8.0.0",
-    "mysql2": "^3.24.4",
+    "mysql2": "^3.25.0",
     "effect": "^3.22.1"
   },
   "prisma": {
