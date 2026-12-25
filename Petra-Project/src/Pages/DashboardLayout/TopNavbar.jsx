@@ -7,6 +7,7 @@ import { notificationApi } from "../../services/notificationApi";
 import { getDisplayName, normalizeUser } from "../../utils/userProfile";
 import { applyTheme, getInitialTheme, THEME_CHANGE_EVENT } from "../../utils/theme.js";
 import UserAvatar from "../../components/UserAvatar";
+import { normalizeRole } from "../../utils/roleAccess";
 import CommandPalette from "../../components/CommandPalette/CommandPalette";
 import "../../Styles/DashBoardLayout/TopNavbar.css";
 
@@ -21,6 +22,11 @@ export default function TopNavbar({ onToggle }) {
   const notificationRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
+  const role = normalizeRole(userInfo?.role);
+  const workspaceBase = role === "teacher" ? "/staff" : role === "parent" ? "/portal" : role === "student" ? "/student" : "/dashboard";
+  const notificationsPath = role === "principal" ? "/dashboard/communication/notifications" : `${workspaceBase}/notifications`;
+  const profilePath = role === "principal" ? "/dashboard/setup/profile" : `${workspaceBase}/profile`;
+  const settingsPath = role === "principal" ? "/dashboard/settings" : `${workspaceBase}/settings`;
 
   useEffect(() => {
     const sync = (event) => setDark((event.detail || getInitialTheme()) === "dark");
@@ -118,7 +124,7 @@ export default function TopNavbar({ onToggle }) {
                   <span>{unread} new</span>
                 </div>
                 <p>{unread ? "You have recent school updates to review." : "No new notifications."}</p>
-                <button type="button" className="notification-action" onClick={() => { setNotificationsOpen(false); navigate("/dashboard/communication/notifications"); }}>
+                <button type="button" className="notification-action" onClick={() => { setNotificationsOpen(false); navigate(notificationsPath); }}>
                   See all Notifications
                 </button>
               </div>
@@ -143,8 +149,8 @@ export default function TopNavbar({ onToggle }) {
                   </div>
                 </div>
                 <div className="account-dropdown-actions">
-                  <button type="button" onClick={() => navigate("/dashboard/setup/profile")}><UserIcon size={16} aria-hidden="true" focusable="false" />Profile</button>
-                  <button type="button" onClick={() => navigate("/dashboard/settings")}><Settings size={16} aria-hidden="true" focusable="false" />Settings</button>
+                  <button type="button" onClick={() => navigate(profilePath)}><UserIcon size={16} aria-hidden="true" focusable="false" />Profile</button>
+                  <button type="button" onClick={() => navigate(settingsPath)}><Settings size={16} aria-hidden="true" focusable="false" />Settings</button>
                   <button type="button" onClick={logout}><LogOut size={16} aria-hidden="true" focusable="false" />Logout</button>
                 </div>
               </div>
@@ -155,7 +161,7 @@ export default function TopNavbar({ onToggle }) {
       </header>
 
       {/* Global Command Palette */}
-      <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} role={role} />
     </>
   );
 }
