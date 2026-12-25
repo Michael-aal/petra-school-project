@@ -27,6 +27,22 @@ const NuvoraLogo = ({ size = 18 }) => (
   </svg>
 );
 
+const publicLinks = [
+  { label: "Schools", to: "/schools" },
+  { label: "Parents", to: "/parents" },
+  { label: "Students", to: "/students" },
+  { label: "Platform", to: "/solution" },
+  { label: "About", to: "/about" },
+];
+
+function linkClass({ isActive }) {
+  return `nav-link${isActive ? " active" : ""}`;
+}
+
+function mobileLinkClass({ isActive }) {
+  return `mobile-menu-link${isActive ? " active" : ""}`;
+}
+
 export default function Navbar() {
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -48,12 +64,6 @@ export default function Navbar() {
     };
   }, []);
 
-  const toggleTheme = () => {
-    const next = dark ? "light" : "dark";
-    applyTheme(next, { broadcast: true });
-    setDark(next === "dark");
-  };
-
   useEffect(() => {
     const handleResize = () => {
       const compactNavigation = window.innerWidth < 768;
@@ -66,80 +76,85 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  const toggleTheme = () => {
+    const next = dark ? "light" : "dark";
+    applyTheme(next, { broadcast: true });
+    setDark(next === "dark");
+  };
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main navigation">
       <div className="navbar-container">
         <div className="navbar-left">
-          <NavLink to="/" className="navbar-logo" aria-label="Nuvora home">
-            <NuvoraLogo size={18} />
+          <NavLink to="/" className="navbar-logo" aria-label="Nuvora home" onClick={closeMobileMenu}>
+            <NuvoraLogo size={20} />
             <span className="nuvora">Nuvora</span>
           </NavLink>
 
           {!isMobile && (
             <div className="nav-links">
-              <NavLink to="/schools" className="nav-link">
-                Schools
-              </NavLink>
-              <NavLink to="/parents" className="nav-link">
-                For Parents
-              </NavLink>
-              <NavLink to="/students" className="nav-link">
-                For Students
-              </NavLink>
-              <NavLink to="/about" className="nav-link">
-                About
-              </NavLink>
-              <NavLink to="/solution" className="nav-link">
-                Platform
-              </NavLink>
+              {publicLinks.map((item) => (
+                <NavLink key={item.to} to={item.to} className={linkClass}>
+                  {item.label}
+                </NavLink>
+              ))}
             </div>
           )}
         </div>
 
         <div className="navbar-right">
-          <button type="button" className="navbar-theme-toggle" onClick={toggleTheme} aria-pressed={dark} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Switch to light mode" : "Switch to dark mode"}>
-            {dark ? <Sun size={25} strokeWidth={2.2} aria-hidden="true" /> : <Moon size={25} strokeWidth={2.2} aria-hidden="true" />}
+          <button
+            type="button"
+            className="navbar-theme-toggle"
+            onClick={toggleTheme}
+            aria-pressed={dark}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            title={dark ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {dark ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
           </button>
-          {!isMobile && (
+
+          {!isMobile ? (
             <>
               <NavLink to="/signin" className="nav-sign-in">Sign in</NavLink>
-              <NavLink to="/get-started" className="navbar-cta">Start your school</NavLink>
+              <NavLink to="/get-started" className="navbar-cta">Start your school <span aria-hidden="true">↗</span></NavLink>
             </>
-          )}
-
-          {isMobile && (
+          ) : (
             <button
+              type="button"
               className="mobile-menu-btn"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle mobile menu"
+              onClick={() => setMobileMenuOpen((previous) => !previous)}
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
+              aria-controls="public-mobile-menu"
             >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
             </button>
           )}
         </div>
       </div>
 
       {isMobile && mobileMenuOpen && (
-        <div className="mobile-menu">
-          <NavLink to="/schools" className="mobile-menu-link" onClick={() => setMobileMenuOpen(false)}>
-            Schools
-          </NavLink>
-          <NavLink to="/parents" className="mobile-menu-link" onClick={() => setMobileMenuOpen(false)}>
-            For Parents
-          </NavLink>
-          <NavLink to="/students" className="mobile-menu-link" onClick={() => setMobileMenuOpen(false)}>
-            For Students
-          </NavLink>
-          <NavLink to="/about" className="mobile-menu-link" onClick={() => setMobileMenuOpen(false)}>
-            About
-          </NavLink>
-          <NavLink to="/solution" className="mobile-menu-link" onClick={() => setMobileMenuOpen(false)}>
-            Platform
-          </NavLink>
-          <NavLink to="/signin" className="mobile-menu-link" onClick={() => setMobileMenuOpen(false)}>Sign in</NavLink>
-          <NavLink to="/get-started" className="navbar-mobile-cta" onClick={() => setMobileMenuOpen(false)}>
-            Start your school
+        <div className="mobile-menu" id="public-mobile-menu">
+          {publicLinks.map((item) => (
+            <NavLink key={item.to} to={item.to} className={mobileLinkClass} onClick={closeMobileMenu}>
+              {item.label}
+            </NavLink>
+          ))}
+          <NavLink to="/signin" className={mobileLinkClass} onClick={closeMobileMenu}>Sign in</NavLink>
+          <NavLink to="/get-started" className="navbar-mobile-cta" onClick={closeMobileMenu}>
+            Start your school <span aria-hidden="true">↗</span>
           </NavLink>
         </div>
       )}
