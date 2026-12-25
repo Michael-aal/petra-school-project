@@ -393,6 +393,7 @@ function App() {
 
               <Route path="/student" element={<Navigate to="/student/dashboard" replace />} />
               <Route path="/student/notifications" element={<NotificationsPage />} />
+              <Route path="/student/ask-nuvora" element={<AskNuvoraPage />} />
               <Route path="/student/*" element={<StudentDashboard />} />
 
               <Route path="/portal" element={<Navigate to="/portal/dashboard" replace />} />
