@@ -53,6 +53,7 @@ const studentNavGroups = [
   {label:"Report Cards",icon:FileText,href:"/student/report-cards"},
   {label:"Announcements",icon:Megaphone,href:"/student/announcements"},
   {label:"Messages",icon:MessageSquare,href:"/student/messages"},
+  {label:"Notifications",icon:Bell,href:"/student/notifications"},
   {label:"Support",icon:HelpCircle,href:"/student/support"},
   {label:"Profile",icon:UserCog,href:"/student/profile"},
   {label:"Settings",icon:Settings,href:"/student/settings"},
