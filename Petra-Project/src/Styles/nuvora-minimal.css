@@ -87,13 +87,12 @@ body * {
   scrollbar-color: #d4d4d4 transparent;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+html[data-theme="light"] :is(h1, h2, h3, h4, h5, h6) {
   color: #111111 !important;
+  letter-spacing: -0.035em;
+}
+html[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--petra-color-text, #f8fafc) !important;
   letter-spacing: -0.035em;
 }
 

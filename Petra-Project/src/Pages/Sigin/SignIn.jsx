@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Eye, EyeOff, Lock, Mail, LoaderCircle, ArrowRight, ShieldCheck } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthShell from "./AuthShell";
@@ -13,6 +13,7 @@ import {
   getDashboardPathForRole,
   normalizeRole,
 } from "../../utils/roleAccess";
+import { getFieldAccessibility, getFieldErrorAccessibility } from "../../utils/formAccessibility";
 import "../../Styles/Sigin/auth.css";
 
 const initialForm = {
@@ -30,6 +31,8 @@ export default function SignIn() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
+  const emailRef = useRef(null);
+  const passwordRef = useRef(null);
 
   const navigate = useNavigate();
 
@@ -98,6 +101,10 @@ export default function SignIn() {
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
+      window.requestAnimationFrame(() => {
+        if (nextErrors.email) emailRef.current?.focus();
+        else passwordRef.current?.focus();
+      });
       return;
     }
 
@@ -216,47 +223,50 @@ export default function SignIn() {
       variant="signin"
       footnote=""
     >
-      <form className="auth-form" onSubmit={handleSubmit}>
+      <form className="auth-form" onSubmit={handleSubmit} aria-busy={loading} noValidate>
         <div className="auth-form-header auth-signin-heading">
           <span className="auth-form-kicker">WELCOME BACK</span>
-          <h2>Sign in</h2>
+          <h1>Sign in</h1>
           <p>Enter your credentials to access your school workspace.</p>
         </div>
 
         {serverError ? (
-          <div className="auth-alert">
+          <div className="auth-alert" role="alert" aria-live="assertive">
             {serverError}
           </div>
         ) : null}
 
         <label className="auth-field">
-          <span>Email Address</span>
+          <span>Email Address <span aria-hidden="true">*</span></span>
 
           <div className="auth-input-wrap">
-            <Mail size={18} />
+            <Mail size={18} aria-hidden="true" />
 
             <input
+              ref={emailRef}
               name="email"
               type="email"
               placeholder="name@example.com"
               value={form.email}
               onChange={handleChange}
               autoComplete="email"
+              {...getFieldAccessibility("email", errors, true)}
             />
           </div>
 
           {errors.email ? (
-            <small>{errors.email}</small>
+            <small {...getFieldErrorAccessibility("email")}>{errors.email}</small>
           ) : null}
         </label>
 
         <label className="auth-field">
-          <span>Password</span>
+          <span>Password <span aria-hidden="true">*</span></span>
 
           <div className="auth-input-wrap">
-            <Lock size={18} />
+            <Lock size={18} aria-hidden="true" />
 
             <input
+              ref={passwordRef}
               name="password"
               type={
                 showPassword
@@ -267,6 +277,7 @@ export default function SignIn() {
               value={form.password}
               onChange={handleChange}
               autoComplete="current-password"
+              {...getFieldAccessibility("password", errors, true)}
             />
 
             <button
@@ -282,6 +293,7 @@ export default function SignIn() {
                   ? "Hide password"
                   : "Show password"
               }
+              aria-pressed={showPassword}
             >
               {showPassword ? (
                 <EyeOff size={18} />
@@ -292,7 +304,7 @@ export default function SignIn() {
           </div>
 
           {errors.password ? (
-            <small>{errors.password}</small>
+            <small {...getFieldErrorAccessibility("password")}>{errors.password}</small>
           ) : null}
         </label>
 

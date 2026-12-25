@@ -197,7 +197,7 @@
   text-transform: uppercase;
 }
 
-.auth-form-header h2 {
+.auth-form-header :is(h1, h2) {
   margin: 0;
   color: var(--auth-ink);
   font-size: 1.65rem;
@@ -959,8 +959,8 @@
   box-shadow: var(--auth-shadow);
 }
 
-.auth-page:has(.auth-shell--parent-register) .auth-form-header h2,
-.auth-page:has(.auth-shell--signin) .auth-form-header h2 {
+.auth-page:has(.auth-shell--parent-register) .auth-form-header :is(h1, h2),
+.auth-page:has(.auth-shell--signin) .auth-form-header :is(h1, h2) {
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1;
   letter-spacing: -0.05em;
@@ -1080,8 +1080,8 @@
   box-shadow: var(--auth-shadow);
 }
 
-.auth-page:has(.auth-shell--staff-register) .auth-form-header h2,
-.auth-page:has(.auth-shell--admin-register) .auth-form-header h2 {
+.auth-page:has(.auth-shell--staff-register) .auth-form-header :is(h1, h2),
+.auth-page:has(.auth-shell--admin-register) .auth-form-header :is(h1, h2) {
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1;
   letter-spacing: -0.05em;
@@ -1624,7 +1624,7 @@
     width: 100%;
   }
 
-  .auth-form-header h2 {
+  .auth-form-header :is(h1, h2) {
     font-size: clamp(1.45rem, 7vw, 2rem);
     overflow-wrap: anywhere;
   }
@@ -1817,7 +1817,7 @@
   background:transparent;
   box-shadow:none;
 }
-.auth-page:not(:has(.registration-choice-grid)) .auth-form-header h2 { font-size:clamp(1.8rem,3vw,2.35rem); letter-spacing:-.045em; }
+.auth-page:not(:has(.registration-choice-grid)) .auth-form-header :is(h1, h2) { font-size:clamp(1.8rem,3vw,2.35rem); letter-spacing:-.045em; }
 .auth-page:not(:has(.registration-choice-grid)) .auth-form-header p { font-size:.9rem; }
 .auth-page:not(:has(.registration-choice-grid)) .auth-input-wrap { min-height:52px; border-radius:11px; }
 .auth-page:not(:has(.registration-choice-grid)) .auth-submit { min-height:52px; border-radius:11px; }

@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Eye, EyeOff, LoaderCircle, Mail, Lock, Code2, UserRound, Briefcase, ImagePlus } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import AuthShell from "./AuthShell";
 import { authApi, writeAuthToken, readAuthToken } from "../../services/authApi";
 import { getDashboardPathForRole, normalizeRole } from "../../utils/roleAccess";
+import { getFieldAccessibility, getFieldErrorAccessibility } from "../../utils/formAccessibility";
 import "../../Styles/Sigin/auth.css";
 
 const initialForm = { invitationCode: "", fullName: "", email: "", department: "", position: "", password: "", confirmPassword: "", profilePicture: "" };
@@ -28,6 +29,7 @@ export default function StaffRegister() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
+  const formRef = useRef(null);
   const [invitationError, setInvitationError] = useState("");
   const [invitationLoading, setInvitationLoading] = useState(false);
   const navigate = useNavigate();
@@ -135,7 +137,12 @@ export default function StaffRegister() {
     e.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length) return;
+    if (Object.keys(nextErrors).length) {
+      window.requestAnimationFrame(() => {
+        formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+      });
+      return;
+    }
     setLoading(true);
     setServerError("");
     try {
@@ -180,7 +187,7 @@ export default function StaffRegister() {
     return (
       <AuthShell variant="staff-register" eyebrow="Invitation unavailable" title="This invitation cannot be used" subtitle="The invitation code is invalid, expired, or already used." footnote="Please contact your school administrator for a new registration code.">
         <div className="auth-form">
-          <div className="auth-alert">{invitationError}</div>
+          <div className="auth-alert" role="alert" aria-live="assertive">{invitationError}</div>
           <p className="auth-switch"><Link to="/signin">Go to Sign In</Link></p>
         </div>
       </AuthShell>
@@ -189,21 +196,21 @@ export default function StaffRegister() {
 
   return (
     <AuthShell variant="staff-register" eyebrow="Teacher registration" title="Complete Your Teacher Registration" subtitle="Enter the registration code given to you by your school administrator, then create your own account credentials." footnote="The registration code determines which school your teacher account belongs to.">
-      <form className="auth-form" onSubmit={handleSubmit}>
+      <form ref={formRef} className="auth-form" onSubmit={handleSubmit} aria-busy={loading} noValidate>
         <div className="auth-form-header">
-          <h2>Teacher Registration</h2>
+          <h1>Teacher Registration</h1>
           <p>Use your school registration code to join the correct school.</p>
         </div>
 
-        {serverError ? <div className="auth-alert">{serverError}</div> : null}
+        {serverError ? <div className="auth-alert" role="alert" aria-live="assertive">{serverError}</div> : null}
 
         <label className="auth-field">
-          <span>Teacher Registration Code</span>
+          <span>Teacher Registration Code <span aria-hidden="true">*</span></span>
           <div className="auth-input-wrap">
             <Code2 size={18} />
-            <input name="invitationCode" type="text" placeholder="Enter teacher code" value={form.invitationCode} onChange={handleChange} onBlur={(e) => validateInvitationCode(e.target.value)} disabled={invitationLoading} autoComplete="one-time-code" />
+            <input name="invitationCode" type="text" placeholder="Enter teacher code" value={form.invitationCode} onChange={handleChange} onBlur={(e) => validateInvitationCode(e.target.value)} disabled={invitationLoading} autoComplete="one-time-code" {...getFieldAccessibility("invitationCode", { invitationCode: errors.token }, true)} />
           </div>
-          {errors.token ? <small>{errors.token}</small> : null}
+          {errors.token ? <small {...getFieldErrorAccessibility("invitationCode")}>{errors.token}</small> : null}
         </label>
 
         <label className="auth-field">
@@ -215,12 +222,12 @@ export default function StaffRegister() {
         </label>
 
         <label className="auth-field">
-          <span>Your Email Address</span>
+          <span>Your Email Address <span aria-hidden="true">*</span></span>
           <div className="auth-input-wrap">
             <Mail size={18} />
-            <input name="email" type="email" placeholder="Enter your real email address" autoComplete="email" value={form.email} onChange={handleChange} readOnly={Boolean(form.email && !String(form.email).endsWith("@invitation.petra.local"))} />
+            <input name="email" type="email" placeholder="Enter your real email address" autoComplete="email" value={form.email} onChange={handleChange} readOnly={Boolean(form.email && !String(form.email).endsWith("@invitation.petra.local"))} {...getFieldAccessibility("email", errors, true)} />
           </div>
-          {errors.email ? <small>{errors.email}</small> : null}
+          {errors.email ? <small {...getFieldErrorAccessibility("email")}>{errors.email}</small> : null}
         </label>
 
         <label className="auth-field">
@@ -234,23 +241,23 @@ export default function StaffRegister() {
         </label>
 
         <label className="auth-field">
-          <span>Password</span>
+          <span>Password <span aria-hidden="true">*</span></span>
           <div className="auth-input-wrap">
             <Lock size={18} />
-            <input name="password" type={showPassword ? "text" : "password"} placeholder="Create your password" autoComplete="new-password" value={form.password} onChange={handleChange} />
-            <button type="button" className="auth-eye-btn" onClick={() => setShowPassword((c) => !c)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+            <input name="password" type={showPassword ? "text" : "password"} placeholder="Create your password" autoComplete="new-password" value={form.password} onChange={handleChange} {...getFieldAccessibility("password", errors, true)} />
+            <button type="button" className="auth-eye-btn" onClick={() => setShowPassword((c) => !c)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
           </div>
-          {errors.password ? <small>{errors.password}</small> : null}
+          {errors.password ? <small {...getFieldErrorAccessibility("password")}>{errors.password}</small> : null}
         </label>
 
         <label className="auth-field">
-          <span>Confirm Password</span>
+          <span>Confirm Password <span aria-hidden="true">*</span></span>
           <div className="auth-input-wrap">
             <Lock size={18} />
-            <input name="confirmPassword" type={showConfirmPassword ? "text" : "password"} placeholder="Confirm your password" autoComplete="new-password" value={form.confirmPassword} onChange={handleChange} />
-            <button type="button" className="auth-eye-btn" onClick={() => setShowConfirmPassword((c) => !c)} aria-label={showConfirmPassword ? "Hide password" : "Show password"}>{showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+            <input name="confirmPassword" type={showConfirmPassword ? "text" : "password"} placeholder="Confirm your password" autoComplete="new-password" value={form.confirmPassword} onChange={handleChange} {...getFieldAccessibility("confirmPassword", errors, true)} />
+            <button type="button" className="auth-eye-btn" onClick={() => setShowConfirmPassword((c) => !c)} aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"} aria-pressed={showConfirmPassword}>{showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
           </div>
-          {errors.confirmPassword ? <small>{errors.confirmPassword}</small> : null}
+          {errors.confirmPassword ? <small {...getFieldErrorAccessibility("confirmPassword")}>{errors.confirmPassword}</small> : null}
         </label>
 
         <div className="auth-field">

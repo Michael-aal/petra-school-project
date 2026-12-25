@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   BriefcaseBusiness,
   Check,
@@ -46,6 +46,11 @@ export default function TeacherApplicationForm() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(null);
   const [schoolInfo, setSchoolInfo] = useState(null);
+  const errorRef = useRef(null);
+
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
 
   useEffect(() => {
     let active = true;
@@ -159,7 +164,7 @@ export default function TeacherApplicationForm() {
         </header>
 
         {success ? (
-          <section className="teacher-success-card">
+          <section className="teacher-success-card" role="status" aria-live="polite">
             <div className="teacher-success-icon"><Check size={28} /></div>
             <p className="teacher-application-eyebrow">APPLICATION RECEIVED</p>
             <h2>Thank you for applying.</h2>
@@ -180,7 +185,7 @@ export default function TeacherApplicationForm() {
                 const active = currentStep === step.id;
                 const completed = currentStep > step.id;
                 return (
-                  <div className="teacher-step" key={step.id}>
+                  <div className="teacher-step" key={step.id} aria-current={active ? "step" : undefined}>
                     <div className={`teacher-step-circle ${active ? "active" : ""} ${completed ? "completed" : ""}`}>
                       {completed ? <Check size={16} /> : <Icon size={17} />}
                     </div>
@@ -191,8 +196,8 @@ export default function TeacherApplicationForm() {
               })}
             </div>
 
-            <form className="teacher-application-form" onSubmit={submit}>
-              {error ? <div className="teacher-form-alert" role="alert">{error}</div> : null}
+            <form className="teacher-application-form" onSubmit={submit} aria-busy={loading} noValidate>
+              {error ? <div ref={errorRef} className="teacher-form-alert" role="alert" aria-live="assertive" tabIndex={-1}>{error}</div> : null}
 
               {currentStep === 1 ? (
                 <section className="teacher-form-card">
@@ -270,7 +275,7 @@ export default function TeacherApplicationForm() {
                     <Review label="Position" value={form.positionApplied} />
                   </div>
                   <label className="teacher-declaration">
-                    <input type="checkbox" name="declarationAccepted" checked={form.declarationAccepted} onChange={change} />
+                    <input type="checkbox" name="declarationAccepted" checked={form.declarationAccepted} onChange={change} required />
                     <span>I declare that the information supplied in this application is true and complete to the best of my knowledge. I understand that the school may verify the information provided.</span>
                   </label>
                 </section>
@@ -281,7 +286,7 @@ export default function TeacherApplicationForm() {
                 {currentStep < 5 ? (
                   <button type="button" className="teacher-primary-btn" onClick={next}>Continue <ChevronRight size={18} /></button>
                 ) : (
-                  <button type="submit" className="teacher-primary-btn" disabled={loading}><Send size={17} /> {loading ? "Submitting..." : "Submit Application"}</button>
+                  <button type="submit" className="teacher-primary-btn" disabled={loading} aria-busy={loading}><Send size={17} /> {loading ? "Submitting..." : "Submit Application"}</button>
                 )}
               </div>
             </form>

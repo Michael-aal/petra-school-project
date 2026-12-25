@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Eye, EyeOff, Lock, Mail, LoaderCircle, UserRound } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthShell from "./AuthShell";
@@ -7,6 +7,7 @@ import { UserContext } from "../../context/UserContext";
 import { authApi, readAuthToken, writeAuthToken } from "../../services/authApi";
 import { normalizeUser, splitFullName } from "../../utils/userProfile";
 import { normalizeRole } from "../../utils/roleAccess";
+import { getFieldAccessibility, getFieldErrorAccessibility } from "../../utils/formAccessibility";
 import "../../Styles/Sigin/auth.css";
 
 const initialForm = {
@@ -34,6 +35,7 @@ export default function Register({ rolePreset = "" }) {
   const [checkingSession, setCheckingSession] = useState(true);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
+  const formRef = useRef(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -137,7 +139,12 @@ export default function Register({ rolePreset = "" }) {
     setServerError("");
     const nextErrors = validate();
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextErrors).length > 0) {
+      window.requestAnimationFrame(() => {
+        formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+      });
+      return;
+    }
 
     setLoading(true);
     try {
@@ -205,25 +212,25 @@ export default function Register({ rolePreset = "" }) {
       subtitle={rolePreset === "principal" ? "Create your school administration account and start managing your institution." : "Set up your account to access the school dashboard, modules, and secure tools."}
       footnote="Already enrolled? Use the login link below to return to your account."
     >
-      <form className="auth-form" onSubmit={handleSubmit}>
-        <div className="auth-form-header"><h2>Register</h2><p>Fill in the details below to create your Nuvora account.</p></div>
-        {serverError ? <div className="auth-alert">{serverError}</div> : null}
+      <form ref={formRef} className="auth-form" onSubmit={handleSubmit} aria-busy={loading} noValidate>
+        <div className="auth-form-header"><h1>Register</h1><p>Fill in the details below to create your Nuvora account.</p></div>
+        {serverError ? <div className="auth-alert" role="alert" aria-live="assertive">{serverError}</div> : null}
 
         <div className="auth-field-row">
-          <label className="auth-field auth-field-row-item"><span>First Name</span><div className="auth-input-wrap"><UserRound size={18} /><input name="firstName" type="text" placeholder="Enter first name" value={form.firstName} onChange={handleChange} autoComplete="given-name" /></div>{errors.firstName ? <small>{errors.firstName}</small> : null}</label>
-          <label className="auth-field auth-field-row-item"><span>Last Name</span><div className="auth-input-wrap"><UserRound size={18} /><input name="lastName" type="text" placeholder="Enter last name" value={form.lastName} onChange={handleChange} autoComplete="family-name" /></div>{errors.lastName ? <small>{errors.lastName}</small> : null}</label>
+          <label className="auth-field auth-field-row-item"><span>First Name <span aria-hidden="true">*</span></span><div className="auth-input-wrap"><UserRound size={18} aria-hidden="true" /><input name="firstName" type="text" placeholder="Enter first name" value={form.firstName} onChange={handleChange} autoComplete="given-name" {...getFieldAccessibility("firstName", errors, true)} /></div>{errors.firstName ? <small {...getFieldErrorAccessibility("firstName")}>{errors.firstName}</small> : null}</label>
+          <label className="auth-field auth-field-row-item"><span>Last Name <span aria-hidden="true">*</span></span><div className="auth-input-wrap"><UserRound size={18} aria-hidden="true" /><input name="lastName" type="text" placeholder="Enter last name" value={form.lastName} onChange={handleChange} autoComplete="family-name" {...getFieldAccessibility("lastName", errors, true)} /></div>{errors.lastName ? <small {...getFieldErrorAccessibility("lastName")}>{errors.lastName}</small> : null}</label>
         </div>
 
-        <label className="auth-field"><span>Username</span><div className="auth-input-wrap"><UserRound size={18} /><input name="username" type="text" placeholder="Choose a username" value={form.username} onChange={handleChange} autoComplete="username" /></div>{errors.username ? <small>{errors.username}</small> : null}</label>
+        <label className="auth-field"><span>Username <span aria-hidden="true">*</span></span><div className="auth-input-wrap"><UserRound size={18} aria-hidden="true" /><input name="username" type="text" placeholder="Choose a username" value={form.username} onChange={handleChange} autoComplete="username" {...getFieldAccessibility("username", errors, true)} /></div>{errors.username ? <small {...getFieldErrorAccessibility("username")}>{errors.username}</small> : null}</label>
         <label className="auth-field"><span>Phone Number</span><div className="auth-input-wrap"><Mail size={18} /><input name="phone" type="tel" placeholder="+234..." value={form.phone} onChange={handleChange} autoComplete="tel" /></div></label>
 
         {rolePreset ? (
           <div className="auth-field"><span>Registration Type</span><div className="auth-input-wrap" style={{ justifyContent: "space-between", padding: "0 14px" }}><span>{rolePreset === "principal" ? "School Administrator" : "Staff / Teacher"}</span><span style={{ color: "var(--primary)", fontWeight: 700, fontSize: "0.9rem" }}>Selected</span></div></div>
         ) : (
-          <label className="auth-field"><span>Register As</span><div className="auth-input-wrap"><UserRound size={18} /><select name="role" value={form.role} onChange={handleChange}><option value="">Select Role</option><option value="student">Student</option><option value="teacher">Teacher</option><option value="parent">Parent</option><option value="principal">School Administrator</option></select></div>{errors.role ? <small>{errors.role}</small> : null}</label>
+          <label className="auth-field"><span>Register As <span aria-hidden="true">*</span></span><div className="auth-input-wrap"><UserRound size={18} aria-hidden="true" /><select name="role" value={form.role} onChange={handleChange} {...getFieldAccessibility("role", errors, true)}><option value="">Select Role</option><option value="student">Student</option><option value="teacher">Teacher</option><option value="parent">Parent</option><option value="principal">School Administrator</option></select></div>{errors.role ? <small {...getFieldErrorAccessibility("role")}>{errors.role}</small> : null}</label>
         )}
 
-        <label className="auth-field"><span>Name of Institution</span><div className="auth-input-wrap"><UserRound size={18} /><input name="institution" type="text" placeholder="e.g. Grace Schools" value={form.institution} onChange={handleChange} /></div>{errors.institution ? <small>{errors.institution}</small> : null}</label>
+        <label className="auth-field"><span>Name of Institution {(rolePreset || form.role) === "principal" ? <span aria-hidden="true">*</span> : null}</span><div className="auth-input-wrap"><UserRound size={18} aria-hidden="true" /><input name="institution" type="text" placeholder="e.g. Grace Schools" value={form.institution} onChange={handleChange} {...getFieldAccessibility("institution", errors, (rolePreset || form.role) === "principal")} /></div>{errors.institution ? <small {...getFieldErrorAccessibility("institution")}>{errors.institution}</small> : null}</label>
         <label className="auth-field"><span>Institution Type</span><div className="auth-input-wrap"><select name="institutionType" value={form.institutionType} onChange={handleChange}><option value="">Select Type</option><option value="primary">Primary</option><option value="secondary">Secondary</option><option value="tertiary">Tertiary</option><option value="other">Other</option></select></div></label>
 
         <div className="auth-field-row">
@@ -232,10 +239,10 @@ export default function Register({ rolePreset = "" }) {
         </div>
 
         <label className="auth-field"><span>How did you hear about us?</span><div className="auth-input-wrap"><input name="hearAbout" type="text" placeholder="e.g. LinkedIn, Friend, Event" value={form.hearAbout} onChange={handleChange} /></div></label>
-        <label className="auth-field"><span>Email Address</span><div className="auth-input-wrap"><Mail size={18} /><input name="email" type="email" placeholder="name@example.com" value={form.email} onChange={handleChange} autoComplete="email" /></div>{errors.email ? <small>{errors.email}</small> : null}</label>
+        <label className="auth-field"><span>Email Address <span aria-hidden="true">*</span></span><div className="auth-input-wrap"><Mail size={18} aria-hidden="true" /><input name="email" type="email" placeholder="name@example.com" value={form.email} onChange={handleChange} autoComplete="email" {...getFieldAccessibility("email", errors, true)} /></div>{errors.email ? <small {...getFieldErrorAccessibility("email")}>{errors.email}</small> : null}</label>
 
-        <label className="auth-field"><span>Password</span><div className="auth-input-wrap"><Lock size={18} /><input name="password" type={showPassword ? "text" : "password"} placeholder="Create a password" value={form.password} onChange={handleChange} autoComplete="new-password" /><button type="button" className="auth-eye-btn" onClick={() => setShowPassword((current) => !current)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>{errors.password ? <small>{errors.password}</small> : null}</label>
-        <label className="auth-field"><span>Confirm Password</span><div className="auth-input-wrap"><Lock size={18} /><input name="confirmPassword" type={showConfirmPassword ? "text" : "password"} placeholder="Confirm your password" value={form.confirmPassword} onChange={handleChange} autoComplete="new-password" /><button type="button" className="auth-eye-btn" onClick={() => setShowConfirmPassword((current) => !current)} aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}>{showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>{errors.confirmPassword ? <small>{errors.confirmPassword}</small> : null}</label>
+        <label className="auth-field"><span>Password <span aria-hidden="true">*</span></span><div className="auth-input-wrap"><Lock size={18} aria-hidden="true" /><input name="password" type={showPassword ? "text" : "password"} placeholder="Create a password" value={form.password} onChange={handleChange} autoComplete="new-password" {...getFieldAccessibility("password", errors, true)} /><button type="button" className="auth-eye-btn" onClick={() => setShowPassword((current) => !current)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>{errors.password ? <small {...getFieldErrorAccessibility("password")}>{errors.password}</small> : null}</label>
+        <label className="auth-field"><span>Confirm Password <span aria-hidden="true">*</span></span><div className="auth-input-wrap"><Lock size={18} aria-hidden="true" /><input name="confirmPassword" type={showConfirmPassword ? "text" : "password"} placeholder="Confirm your password" value={form.confirmPassword} onChange={handleChange} autoComplete="new-password" {...getFieldAccessibility("confirmPassword", errors, true)} /><button type="button" className="auth-eye-btn" onClick={() => setShowConfirmPassword((current) => !current)} aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"} aria-pressed={showConfirmPassword}>{showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>{errors.confirmPassword ? <small {...getFieldErrorAccessibility("confirmPassword")}>{errors.confirmPassword}</small> : null}</label>
 
         <button type="submit" className="auth-submit" disabled={loading}>{loading ? <><LoaderCircle className="auth-spin" size={18} /> Creating account...</> : "Create Account"}</button>
         <p className="auth-switch">Already have an account? <Link to="/signin">Login</Link></p>

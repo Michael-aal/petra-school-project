@@ -814,3 +814,34 @@ html[data-theme="dark"] .ask-nuvora-page .ask-nuvora-send-btn:disabled {
   .ask-nuvora-header-actions .ask-nuvora-btn-ghost { width: 36px; min-width: 36px; padding: 0; font-size: 0; gap: 0; }
   .ask-nuvora-header-actions .ask-nuvora-btn-ghost svg { width: 17px; height: 17px; }
 }
+
+/* Phase 4 accessibility guardrails: keep keyboard focus visible across legacy
+   component rules and preserve canonical Petra contrast tokens. */
+html[data-theme] body :is(
+  input, select, textarea, button, a, [tabindex]
+):focus-visible {
+  outline: 2px solid var(--petra-primary, #1769d2) !important;
+  outline-offset: 2px !important;
+}
+
+@media (pointer: coarse) {
+  html[data-theme] :where(
+    .auth-eye-btn, .modal-close, .settings-modal-close,
+    .sidebar-close, .tn-btn, .menu-btn, .icon-btn,
+    .palette-clear-btn
+  ) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] *,
+  html[data-theme] *::before,
+  html[data-theme] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
