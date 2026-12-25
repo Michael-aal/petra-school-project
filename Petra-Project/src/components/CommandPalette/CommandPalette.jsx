@@ -8,6 +8,7 @@ import {
   Wallet,
   CalendarCheck,
   BookOpen,
+  ClipboardList,
   Settings,
   UserPlus,
   PlusCircle,
