@@ -1,14 +1,15 @@
-import "../../Styles/components/Footer.css";
 import { NavLink } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import "../../Styles/components/Footer.css";
 
 const footerGroups = [
   {
-    title: "Product",
+    title: "Platform",
     links: [
       ["For Schools", "/schools"],
       ["For Parents", "/parents"],
       ["For Students", "/students"],
-      ["Solutions", "/solutions"],
+      ["Explore Solutions", "/solution"],
     ],
   },
   {
@@ -25,19 +26,29 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-inner">
-        <div className="footer-top">
+        <div className="footer-main">
           <div className="footer-brand">
-            <h2>Nuvora</h2>
+            <NavLink to="/" className="footer-logo">
+              <span className="footer-logo-mark">N</span>
+              <span>Nuvora</span>
+            </NavLink>
+
             <p>
-              A simple platform for schools to manage daily work, communication, and records in
-              one place.
+              A connected workspace for managing school operations,
+              supporting learning and bringing school communities together.
             </p>
+
+            <NavLink to="/get-started" className="footer-cta">
+              Get started with Nuvora
+              <ArrowUpRight size={17} />
+            </NavLink>
           </div>
 
           <div className="footer-links">
             {footerGroups.map((group) => (
               <div className="footer-group" key={group.title}>
                 <h3>{group.title}</h3>
+
                 {group.links.map(([label, path]) => (
                   <NavLink to={path} key={path}>
                     {label}
@@ -49,8 +60,8 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 Nuvora</span>
-          <span>All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Nuvora. All rights reserved.</span>
+          <span>One connected workspace for every school.</span>
         </div>
       </div>
     </footer>
