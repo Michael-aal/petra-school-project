@@ -25,13 +25,13 @@
   --petra-surface-warning: #eff6ff;
   --petra-surface-danger: #fef2f2;
 
-  --petra-font-family: "Manrope", "Inter", "Segoe UI", system-ui, sans-serif;
-  --petra-font-page-title: 1.875rem;
-  --petra-font-section-title: 1.25rem;
-  --petra-font-card-title: 1rem;
-  --petra-font-body: 0.9375rem;
-  --petra-font-secondary: 0.8125rem;
-  --petra-font-meta: 0.75rem;
+  --petra-type-family: "Manrope", "Inter", "Segoe UI", system-ui, sans-serif;
+  --petra-type-page-title: 1.875rem;
+  --petra-type-section-title: 1.25rem;
+  --petra-type-card-title: 1rem;
+  --petra-type-body: 0.9375rem;
+  --petra-type-secondary: 0.8125rem;
+  --petra-type-meta: 0.75rem;
 
   --petra-space-1: 4px;
   --petra-space-2: 8px;
@@ -50,8 +50,8 @@
 
   --petra-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
   --petra-shadow-card: 0 10px 30px rgba(15, 39, 71, 0.06);
-  --petra-shadow-lg: 0 18px 45px rgba(15, 39, 71, 0.10);
-  --petra-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  --petra-elevation-lg: 0 18px 45px rgba(15, 39, 71, 0.10);
+  --petra-focus-ring-token: 0 0 0 3px rgba(37, 99, 235, 0.18);
   --petra-motion-fast: 140ms;
   --petra-motion-normal: 200ms;
   --petra-content-width: 1280px;
@@ -79,6 +79,6 @@ html[data-theme="dark"] {
   --petra-surface-warning: #3b2d12;
   --petra-surface-danger: #3b1d25;
   --petra-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.18);
-  --petra-shadow-lg: 0 18px 45px rgba(0, 0, 0, 0.24);
-  --petra-focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.24);
+  --petra-elevation-lg: 0 18px 45px rgba(0, 0, 0, 0.24);
+  --petra-focus-ring-token: 0 0 0 3px rgba(96, 165, 250, 0.24);
 }
