@@ -9,6 +9,7 @@ import { applyTheme, getInitialTheme, THEME_CHANGE_EVENT } from "../../utils/the
 import UserAvatar from "../../components/UserAvatar";
 import { normalizeRole } from "../../utils/roleAccess";
 import CommandPalette from "../../components/CommandPalette/CommandPalette";
+import { handleMenuKeyDown } from "../../hooks/useDialogAccessibility";
 import "../../Styles/DashBoardLayout/TopNavbar.css";
 
 export default function TopNavbar({ onToggle }) {
@@ -20,6 +21,8 @@ export default function TopNavbar({ onToggle }) {
   const [unread, setUnread] = useState(Number(userInfo?.unreadNotifications || userInfo?.notificationCount || 0));
   const menuRef = useRef(null);
   const notificationRef = useRef(null);
+  const menuTriggerRef = useRef(null);
+  const notificationTriggerRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
   const role = normalizeRole(userInfo?.role);
@@ -51,14 +54,20 @@ export default function TopNavbar({ onToggle }) {
         setPaletteOpen((prev) => !prev);
       }
       if (event.key === "Escape") {
-        setMenuOpen(false);
-        setNotificationsOpen(false);
-        setPaletteOpen(false);
+        if (menuOpen) {
+          setMenuOpen(false);
+          window.requestAnimationFrame(() => menuTriggerRef.current?.focus());
+        } else if (notificationsOpen) {
+          setNotificationsOpen(false);
+          window.requestAnimationFrame(() => notificationTriggerRef.current?.focus());
+        } else {
+          setPaletteOpen(false);
+        }
       }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [menuOpen, notificationsOpen]);
 
   useEffect(() => {
     const close = (event) => {
@@ -68,6 +77,22 @@ export default function TopNavbar({ onToggle }) {
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      menuRef.current?.querySelector('[role="menuitem"]')?.focus();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!notificationsOpen) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      notificationRef.current?.querySelector('[role="menuitem"]')?.focus();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [notificationsOpen]);
 
   useEffect(() => {
     let active = true;
@@ -109,29 +134,29 @@ export default function TopNavbar({ onToggle }) {
           </button>
         </div>
         <div className="top-right">
-          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
+          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark}>
             {dark ? <Sun size={18} aria-hidden="true" focusable="false" /> : <Moon size={18} aria-hidden="true" focusable="false" />}
           </button>
           <div className="notification-menu" ref={notificationRef}>
-            <button type="button" className="icon-btn notification-button" onClick={() => setNotificationsOpen((value) => !value)} aria-expanded={notificationsOpen} aria-haspopup="menu" aria-label="Notifications">
+            <button ref={notificationTriggerRef} type="button" className="icon-btn notification-button" onClick={() => setNotificationsOpen((value) => !value)} aria-expanded={notificationsOpen} aria-haspopup="menu" aria-controls="topbar-notifications-menu" aria-label="Notifications">
               <Bell size={18} aria-hidden="true" focusable="false" />
               {unread > 0 && <span className="nav-badge">{unread > 9 ? "9+" : unread}</span>}
             </button>
             {notificationsOpen && (
-              <div className="notification-dropdown" role="menu">
+              <div id="topbar-notifications-menu" className="notification-dropdown" role="menu" aria-label="Notifications" onKeyDown={handleMenuKeyDown}>
                 <div className="notification-header">
                   <strong>Notifications</strong>
                   <span>{unread} new</span>
                 </div>
                 <p>{unread ? "You have recent school updates to review." : "No new notifications."}</p>
-                <button type="button" className="notification-action" onClick={() => { setNotificationsOpen(false); navigate(notificationsPath); }}>
+                <button type="button" role="menuitem" className="notification-action" onClick={() => { setNotificationsOpen(false); navigate(notificationsPath); }}>
                   See all Notifications
                 </button>
               </div>
             )}
           </div>
           <div className="user-menu" ref={menuRef}>
-            <button type="button" className="user-info" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-haspopup="menu">
+            <button ref={menuTriggerRef} type="button" className="user-info" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-haspopup="menu" aria-controls="topbar-account-menu">
               <UserAvatar user={userInfo} size={36} className="avatar" alt={getDisplayName(userInfo)} />
               <div className="user-meta">
                 <strong>{getDisplayName(userInfo)}</strong>
@@ -140,7 +165,7 @@ export default function TopNavbar({ onToggle }) {
               <ChevronDown size={15} aria-hidden="true" focusable="false" />
             </button>
             {menuOpen && (
-              <div className="account-dropdown" role="menu">
+              <div id="topbar-account-menu" className="account-dropdown" role="menu" aria-label="Account menu" onKeyDown={handleMenuKeyDown}>
                 <div className="account-dropdown-header">
                   <UserAvatar user={userInfo} size={44} />
                   <div>
@@ -149,9 +174,9 @@ export default function TopNavbar({ onToggle }) {
                   </div>
                 </div>
                 <div className="account-dropdown-actions">
-                  <button type="button" onClick={() => navigate(profilePath)}><UserIcon size={16} aria-hidden="true" focusable="false" />Profile</button>
-                  <button type="button" onClick={() => navigate(settingsPath)}><Settings size={16} aria-hidden="true" focusable="false" />Settings</button>
-                  <button type="button" onClick={logout}><LogOut size={16} aria-hidden="true" focusable="false" />Logout</button>
+                  <button type="button" role="menuitem" onClick={() => navigate(profilePath)}><UserIcon size={16} aria-hidden="true" focusable="false" />Profile</button>
+                  <button type="button" role="menuitem" onClick={() => navigate(settingsPath)}><Settings size={16} aria-hidden="true" focusable="false" />Settings</button>
+                  <button type="button" role="menuitem" onClick={logout}><LogOut size={16} aria-hidden="true" focusable="false" />Logout</button>
                 </div>
               </div>
             )}

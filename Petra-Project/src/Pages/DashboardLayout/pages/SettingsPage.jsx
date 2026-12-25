@@ -1,9 +1,10 @@
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Bell, Lock, Settings2, Shield, User2, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { UserContext } from "../../../context/UserContext";
 import { authApi, clearAuthToken } from "../../../services/authApi";
 import { getDisplayName, normalizeUser } from "../../../utils/userProfile";
+import useDialogAccessibility from "../../../hooks/useDialogAccessibility";
 import "./page-styles/SettingsPage.css";
 
 const roleTitles = {
@@ -51,6 +52,15 @@ export default function SettingsPage({ role: roleProp }) {
   const [deletePassword, setDeletePassword] = useState("");
   const [deleteError, setDeleteError] = useState("");
   const [deleteBusy, setDeleteBusy] = useState(false);
+  const deleteDialogRef = useRef(null);
+  const deleteConfirmRef = useRef(null);
+
+  useDialogAccessibility({
+    open: deleteOpen,
+    onClose: () => setDeleteOpen(false),
+    dialogRef: deleteDialogRef,
+    initialFocusRef: deleteConfirmRef,
+  });
 
   useEffect(() => {
     setProfileForm((current) => ({
@@ -373,15 +383,15 @@ export default function SettingsPage({ role: roleProp }) {
         </article>
       </section>
 
-      <p className="settings-status">{statusMessage || `Signed in as ${getDisplayName(userInfo)}`}</p>
+      <p className="settings-status" role="status" aria-live="polite">{statusMessage || `Signed in as ${getDisplayName(userInfo)}`}</p>
 
       {deleteOpen ? (
         <div className="settings-modal-backdrop" role="presentation" onClick={() => setDeleteOpen(false)}>
-          <div className="settings-modal" role="dialog" aria-modal="true" aria-labelledby="delete-account-title" onClick={(event) => event.stopPropagation()}>
+          <div ref={deleteDialogRef} className="settings-modal" role="dialog" aria-modal="true" aria-labelledby="delete-account-title" aria-describedby="delete-account-description" tabIndex={-1} onClick={(event) => event.stopPropagation()}>
             <div className="settings-modal-header">
               <div>
                 <h3 id="delete-account-title">Delete your account</h3>
-                <p>This action permanently removes your account and invalidates your current session.</p>
+                <p id="delete-account-description">This action permanently removes your account and invalidates your current session.</p>
               </div>
               <button type="button" className="settings-modal-close" aria-label="Close delete dialog" onClick={() => setDeleteOpen(false)}>
                 <X size={16} />
@@ -390,19 +400,19 @@ export default function SettingsPage({ role: roleProp }) {
             <div className="settings-modal-body">
               <label className="settings-field">
                 <span>Type DELETE to confirm</span>
-                <input value={deleteConfirm} onChange={(event) => setDeleteConfirm(event.target.value)} placeholder="DELETE" />
+                <input ref={deleteConfirmRef} value={deleteConfirm} onChange={(event) => setDeleteConfirm(event.target.value)} placeholder="DELETE" required aria-describedby={deleteError ? "delete-account-error" : undefined} />
               </label>
               <label className="settings-field">
                 <span>Current Password</span>
-                <input type="password" value={deletePassword} onChange={(event) => setDeletePassword(event.target.value)} />
+                <input type="password" value={deletePassword} onChange={(event) => setDeletePassword(event.target.value)} required aria-describedby={deleteError ? "delete-account-error" : undefined} />
               </label>
-              {deleteError ? <p className="settings-delete-error">{deleteError}</p> : null}
+              {deleteError ? <p id="delete-account-error" className="settings-delete-error" role="alert" aria-live="assertive">{deleteError}</p> : null}
             </div>
             <div className="settings-modal-actions">
               <button type="button" className="settings-modal-cancel" onClick={() => setDeleteOpen(false)}>
                 Cancel
               </button>
-              <button type="button" className="settings-modal-delete" onClick={handleDelete} disabled={deleteBusy}>
+              <button type="button" className="settings-modal-delete" onClick={handleDelete} disabled={deleteBusy} aria-busy={deleteBusy}>
                 {deleteBusy ? "Deleting..." : "Delete Account"}
               </button>
             </div>

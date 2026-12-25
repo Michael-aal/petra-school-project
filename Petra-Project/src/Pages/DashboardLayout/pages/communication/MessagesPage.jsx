@@ -169,7 +169,7 @@ export default function MessagesPage() {
           ) : <div className="module-empty">No messages in this folder yet.</div>}
         </aside>
 
-        <main className="messages-panel messages-conversation-panel">
+        <div className="messages-panel messages-conversation-panel">
           <div className="messages-panel-header">
             <div><h2>Conversation</h2><p>Choose an authorized contact and communicate securely.</p></div>
             <div className="messages-thread-meta"><Bell size={16} /><span>{selectedUserId ? "Active conversation" : "No conversation selected"}</span></div>
@@ -202,7 +202,7 @@ export default function MessagesPage() {
               </div>
             )) : <div className="module-empty">No messages in this conversation yet.</div>) : <div className="module-empty">Select a thread or recipient to get started.</div>}
           </div>
-        </main>
+        </div>
       </section>
     </div>
   );

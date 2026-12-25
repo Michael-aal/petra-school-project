@@ -70,7 +70,7 @@ export default function DashboardHomePage() {
     : defaultActions;
 
   return (
-    <main className="petra-dashboard-page" aria-labelledby="admin-dashboard-title">
+    <div className="petra-dashboard-page" aria-labelledby="admin-dashboard-title">
       <header className="petra-dash-header">
         <div className="petra-dash-header-copy">
           <span className="petra-dash-eyebrow"><span className="petra-dash-live-dot" /> ADMINISTRATION</span>
@@ -167,6 +167,6 @@ export default function DashboardHomePage() {
           </nav>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

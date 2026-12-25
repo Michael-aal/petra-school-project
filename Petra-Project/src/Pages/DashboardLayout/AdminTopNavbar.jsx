@@ -5,6 +5,7 @@ import { UserContext } from "../../context/UserContext";
 import { authApi } from "../../services/authApi";
 import { notificationApi } from "../../services/notificationApi";
 import { getDisplayName, getFirstName, getUserInitials, normalizeUser } from "../../utils/userProfile";
+import { handleMenuKeyDown } from "../../hooks/useDialogAccessibility";
 import "../../Styles/DashBoardLayout/TopNavbar.css";
 import { applyTheme, getInitialTheme, THEME_CHANGE_EVENT } from "../../utils/theme.js";
 
@@ -40,16 +41,6 @@ function useDropdown(id) {
     };
   }, [id, open, close]);
   return { open, setOpen, close };
-}
-
-function moveMenuFocus(event) {
-  const items = Array.from(event.currentTarget.querySelectorAll('[role="menuitem"]'));
-  if (!items.length) return;
-  const index = items.indexOf(document.activeElement);
-  if (event.key === "ArrowDown") { event.preventDefault(); items[(index + 1) % items.length]?.focus(); }
-  else if (event.key === "ArrowUp") { event.preventDefault(); items[(index - 1 + items.length) % items.length]?.focus(); }
-  else if (event.key === "Home") { event.preventDefault(); items[0]?.focus(); }
-  else if (event.key === "End") { event.preventDefault(); items[items.length - 1]?.focus(); }
 }
 
 const toNotification = (item) => ({
@@ -176,6 +167,7 @@ export default function AdminTopNavbar({ onMenuClick }) {
       <div className="tn-root__right">
         <button type="button" className="tn-btn tn-theme-btn" onClick={toggleTheme}
           aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+          aria-pressed={dark}
           title={dark ? "Switch to light mode" : "Switch to dark mode"}>
           {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
         </button>
@@ -189,10 +181,10 @@ export default function AdminTopNavbar({ onMenuClick }) {
           </button>
           {notificationDropdown.open && (
             <div id="tn-notification-menu" className="tn-dropdown-panel tn-notification-panel"
-              role="menu" aria-label="Notifications" onKeyDown={moveMenuFocus}>
+              role="menu" aria-label="Notifications" onKeyDown={handleMenuKeyDown}>
               <div className="tn-panel-head">
                 <div><strong>Notifications</strong><span>{unreadCount ? unreadCount + " unread" : "All caught up"}</span></div>
-                <button type="button" className="tn-x-btn" onClick={() => notificationDropdown.close(true)} aria-label="Close notifications"><X size={16} /></button>
+                <button type="button" role="menuitem" className="tn-x-btn" onClick={() => notificationDropdown.close(true)} aria-label="Close notifications"><X size={16} /></button>
               </div>
               <div className="tn-notification-list">
                 {notificationError ? (
@@ -225,7 +217,7 @@ export default function AdminTopNavbar({ onMenuClick }) {
           </button>
           {profileDropdown.open && (
             <div id="tn-profile-menu" className="tn-dropdown-panel tn-profile-panel"
-              role="menu" aria-label="Profile menu" onKeyDown={moveMenuFocus}>
+              role="menu" aria-label="Profile menu" onKeyDown={handleMenuKeyDown}>
               <button type="button" role="menuitem" className="tn-menu-item" onClick={() => { profileDropdown.close(false); navigate("/dashboard/setup/profile"); }}><UserRound size={16} />Profile</button>
               <button type="button" role="menuitem" className="tn-menu-item" onClick={() => { profileDropdown.close(false); navigate("/dashboard/settings"); }}><Settings size={16} />Settings</button>
               <button type="button" role="menuitem" className="tn-menu-item" onClick={() => { profileDropdown.close(false); navigate("/dashboard/finance"); }}><CreditCard size={16} />Finance</button>

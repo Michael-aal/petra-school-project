@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState, lazy, Suspense } from "react";
+import { useContext, useEffect, useRef, useState, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
 import { School, Moon, Sun } from "lucide-react";
 import Navbar from "./Pages/components/Navbar";
@@ -12,6 +12,7 @@ import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 import { UserContext } from "./context/UserContext";
 import { applyTheme, getInitialTheme, THEME_CHANGE_EVENT } from "./utils/theme.js";
 import { getDashboardPathForRole, normalizeRole } from "./utils/roleAccess";
+import useDialogAccessibility from "./hooks/useDialogAccessibility";
 import "./Styles/DashBoardLayout/SidebarNav.css";
 import "./Styles/DashBoardLayout/AdminDashboardPolish.css";
 import "./components/dashboard/dashboard.css";
@@ -146,6 +147,7 @@ function StandaloneThemeToggle() {
   return (
     <button type="button" className="petra-standalone-theme-toggle" onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={dark}
       title={dark ? "Switch to light mode" : "Switch to dark mode"}>
       {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
     </button>
@@ -178,6 +180,7 @@ function DashboardLay() {
     }
   });
   const [mobileOpen, setMobileOpen] = useState(false);
+  const sidebarRef = useRef(null);
 
   useEffect(() => {
     applyTheme();
@@ -201,6 +204,12 @@ function DashboardLay() {
     else setCollapsed((c) => !c);
   };
   const closeSidebar = () => setMobileOpen(false);
+
+  useDialogAccessibility({
+    open: mobileOpen,
+    onClose: closeSidebar,
+    dialogRef: sidebarRef,
+  });
 
   // Keep the page from scrolling behind the mobile navigation drawer.
   useEffect(() => {
@@ -237,7 +246,14 @@ function DashboardLay() {
   }
   return (
     <div className={`dashboard-shell${isAdminWorkspace ? " admin-workspace" : ""}`}>
-      <div className={`dashboard-sidebar${collapsed ? " is-collapsed" : ""}${mobileOpen ? " mobile-open" : ""}`}>
+      <div
+        ref={sidebarRef}
+        className={`dashboard-sidebar${collapsed ? " is-collapsed" : ""}${mobileOpen ? " mobile-open" : ""}`}
+        role={mobileOpen ? "dialog" : undefined}
+        aria-modal={mobileOpen ? true : undefined}
+        aria-label={mobileOpen ? "Mobile navigation" : undefined}
+        tabIndex={mobileOpen ? -1 : undefined}
+      >
         <SidebarNav collapsed={collapsed && !mobileOpen} onNavigate={closeSidebar} onClose={closeSidebar} />
       </div>
       {mobileOpen && (
@@ -245,13 +261,13 @@ function DashboardLay() {
       )}
       <div className="dashboard-main">
         {isAdminWorkspace ? <AdminTopNavbar onMenuClick={toggle} /> : <TopNavbar onToggle={toggle} />}
-        <div className="dashboard-content">
+        <main className="dashboard-content">
           <ErrorBoundary>
             <Suspense fallback={<PageLoadingFallback message="Loading view..." />}>
               <Outlet />
             </Suspense>
           </ErrorBoundary>
-        </div>
+        </main>
       </div>
     </div>
   );

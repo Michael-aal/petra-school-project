@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, UserPlus, Users, Clock3, CheckCircle2, X } from "lucide-react";
 import { admissionApi } from "../../../../services/admissionApi";
 import { authApi } from "../../../../services/authApi";
+import useDialogAccessibility from "../../../../hooks/useDialogAccessibility";
 import "../page-styles/ApplicantsPage.css";
 
 const ENROLLABLE_STATUSES = new Set(["approved", "admission_offered", "passed"]);
@@ -15,12 +16,21 @@ export default function ApplicantsPage() {
   const [showForm, setShowForm] = useState(false);
   const [schoolId, setSchoolId] = useState("");
   const [saving, setSaving] = useState(false);
+  const dialogRef = useRef(null);
+  const applicantNameRef = useRef(null);
   const [form, setForm] = useState({
     applicantName: "",
     guardianName: "",
     parentEmail: "",
     intendedClass: "",
     applicantGender: "",
+  });
+
+  useDialogAccessibility({
+    open: showForm,
+    onClose: () => setShowForm(false),
+    dialogRef,
+    initialFocusRef: applicantNameRef,
   });
 
   const loadApplicants = async () => {
@@ -170,9 +180,9 @@ export default function ApplicantsPage() {
 
       {showForm ? (
         <div className="applicants-modal-overlay" onClick={() => setShowForm(false)}>
-          <section className="applicants-modal" onClick={(event) => event.stopPropagation()}>
+          <section ref={dialogRef} className="applicants-modal" onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="applicant-dialog-title" tabIndex={-1}>
             <header className="applicants-modal-header">
-              <h2>New applicant</h2>
+              <h2 id="applicant-dialog-title">New applicant</h2>
               <button type="button" className="applicants-modal-close" onClick={() => setShowForm(false)} aria-label="Close form">
                 <X size={18} />
               </button>
@@ -180,7 +190,7 @@ export default function ApplicantsPage() {
             <form className="applicants-form" onSubmit={handleSubmit}>
               <label>
                 <span>Applicant name</span>
-                <input required value={form.applicantName} onChange={(event) => setForm({ ...form, applicantName: event.target.value })} placeholder="Enter full name" />
+                <input ref={applicantNameRef} required value={form.applicantName} onChange={(event) => setForm({ ...form, applicantName: event.target.value })} placeholder="Enter full name" />
               </label>
               <label>
                 <span>Guardian name</span>
@@ -204,7 +214,7 @@ export default function ApplicantsPage() {
               </label>
               <footer className="applicants-form-actions">
                 <button type="button" className="applicants-cancel" onClick={() => setShowForm(false)}>Cancel</button>
-                <button type="submit" className="applicants-submit" disabled={saving}>{saving ? "Saving..." : "Create applicant"}</button>
+                <button type="submit" className="applicants-submit" disabled={saving} aria-busy={saving}>{saving ? "Saving..." : "Create applicant"}</button>
               </footer>
             </form>
           </section>
@@ -232,7 +242,7 @@ export default function ApplicantsPage() {
           <div className="applicants-state">Loading applicants...</div>
         ) : null}
         {error ? (
-          <div className="applicants-state applicants-state-error">{error}</div>
+          <div className="applicants-state applicants-state-error" role="alert" aria-live="assertive">{error}</div>
         ) : null}
 
         {!loading && !error && applicants.length === 0 ? (

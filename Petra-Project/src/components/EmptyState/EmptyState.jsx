@@ -10,15 +10,15 @@ export default function EmptyState({
   className = ""
 }) {
   return (
-    <div className={`petra-empty-state ${className}`}>
+    <div className={`petra-empty-state ${className}`} role="status" aria-live="polite">
       <div className="petra-empty-icon-box">
-        <Icon size={28} />
+        <Icon size={28} aria-hidden="true" />
       </div>
       <h3 className="petra-empty-title">{title}</h3>
       <p className="petra-empty-desc">{description}</p>
       {actionLabel && onAction && (
         <button type="button" className="petra-empty-btn" onClick={onAction}>
-          <Plus size={16} /> {actionLabel}
+          <Plus size={16} aria-hidden="true" /> {actionLabel}
         </button>
       )}
     </div>

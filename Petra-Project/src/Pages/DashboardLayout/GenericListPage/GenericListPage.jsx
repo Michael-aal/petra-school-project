@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import {
   Search, X, MoreHorizontal, PlusCircle, FilterIcon
 } from "lucide-react";
+import useDialogAccessibility, { handleMenuKeyDown } from "../../../hooks/useDialogAccessibility";
 import "./GenericListPage.css";
 
 // Helper to generate initials from a name
@@ -30,6 +31,9 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
   const [editModal, setEditModal] = useState({ isOpen: false, item: null });
   const [viewModal, setViewModal] = useState({ isOpen: false, item: null });
   const [formData, setFormData] = useState({});
+  const editDialogRef = useRef(null);
+  const viewDialogRef = useRef(null);
+  const modalTriggerRef = useRef(null);
 
   // Sync with parent context if onDataChange is provided
   useEffect(() => {
@@ -54,6 +58,26 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    if (openDropdownId === null) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      dropdownRef.current?.querySelector('[role="menuitem"]')?.focus();
+    });
+    const handleEscape = (event) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setOpenDropdownId(null);
+      window.requestAnimationFrame(() => {
+        dropdownRef.current?.querySelector(".action-btn")?.focus();
+      });
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [openDropdownId]);
 
   // --- Handlers ---
   const handleFormChange = (e) => {
@@ -84,6 +108,7 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
   };
 
   const handleOpenEdit = (item) => {
+    modalTriggerRef.current = dropdownRef.current?.querySelector(".action-btn") || document.activeElement;
     setFormData({ ...item });
     setEditModal({ isOpen: true, item });
     setViewModal({ isOpen: false, item: null });
@@ -91,6 +116,7 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
   };
 
   const openViewModal = (item) => {
+    modalTriggerRef.current = dropdownRef.current?.querySelector(".action-btn") || document.activeElement;
     setViewModal({ isOpen: true, item });
     setEditModal({ isOpen: false, item: null });
     setOpenDropdownId(null);
@@ -109,6 +135,20 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
     setViewModal({ isOpen: false, item: null });
     setFormData({});
   };
+
+  useDialogAccessibility({
+    open: isAddModalOpen || editModal.isOpen,
+    onClose: closeModals,
+    dialogRef: editDialogRef,
+    triggerRef: isAddModalOpen ? undefined : modalTriggerRef,
+  });
+
+  useDialogAccessibility({
+    open: viewModal.isOpen,
+    onClose: closeModals,
+    dialogRef: viewDialogRef,
+    triggerRef: modalTriggerRef,
+  });
 
   const IconComponent = config.icon;
   const EmptyIcon = config.emptyState?.icon;
@@ -190,11 +230,11 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
       {/* 4. Data Table */}
       <div className="table-container">
         {filteredData.length > 0 ? (
-          <table>
+          <table aria-label={`${config.title} records`}>
             <thead>
               <tr>
                 {config.columns.map((col, idx) => (
-                  <th key={idx} className={col.align === "right" ? "text-right" : ""}>
+                  <th key={idx} scope="col" className={col.align === "right" ? "text-right" : ""}>
                     {col.label}
                   </th>
                 ))}
@@ -218,17 +258,27 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
                         </span>
                       ) : col.key === "actions" ? (
                         <div className="dropdown-wrapper" ref={openDropdownId === item.id ? dropdownRef : null}>
-                          <button className="action-btn" onClick={() => setOpenDropdownId(openDropdownId === item.id ? null : item.id)}>
+                          <button
+                            type="button"
+                            className="action-btn"
+                            onClick={() => setOpenDropdownId(openDropdownId === item.id ? null : item.id)}
+                            aria-label={`Actions for ${item.name || item.fullName || item.studentName || "record"}`}
+                            aria-haspopup="menu"
+                            aria-expanded={openDropdownId === item.id}
+                            aria-controls={`generic-actions-${item.id}`}
+                          >
                             <MoreHorizontal size={18} />
                           </button>
                           {openDropdownId === item.id && (
-                            <div className="dropdown-menu">
+                            <div id={`generic-actions-${item.id}`} className="dropdown-menu" role="menu" aria-label={`Actions for ${item.name || item.fullName || item.studentName || "record"}`} onKeyDown={handleMenuKeyDown}>
                               {config.actions.map((action, aIdx) => {
                                 const ActionIcon = action.icon;
 
                                 if (action.type === "sendLink") {
                                   return (
-                                    <button 
+                                    <button
+                                      type="button"
+                                      role="menuitem"
                                       key={aIdx} 
                                       className="dropdown-item" 
                                       onClick={() => {
@@ -246,7 +296,7 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
 
                                 if (action.type === "delete") {
                                   return (
-                                    <button key={aIdx} className="dropdown-item dropdown-item-danger" onClick={() => handleDelete(item)}>
+                                    <button type="button" key={aIdx} role="menuitem" className="dropdown-item dropdown-item-danger" onClick={() => handleDelete(item)}>
                                       <ActionIcon size={16} /><span>{action.label}</span>
                                     </button>
                                   );
@@ -254,7 +304,7 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
 
                                 if (action.type === "view" || action.type === "viewChildren") {
                                   return (
-                                    <button key={aIdx} className="dropdown-item" onClick={() => openViewModal(item)}>
+                                    <button type="button" key={aIdx} role="menuitem" className="dropdown-item" onClick={() => openViewModal(item)}>
                                       <ActionIcon size={16} /><span>{action.label}</span>
                                     </button>
                                   );
@@ -264,6 +314,8 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
                                   return (
                                     <button
                                       key={aIdx}
+                                      type="button"
+                                      role="menuitem"
                                       className="dropdown-item"
                                       onClick={() => window.alert("Reset password flow is available in the live admin console.")}
                                     >
@@ -276,6 +328,8 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
                                   return (
                                     <button
                                       key={aIdx}
+                                      type="button"
+                                      role="menuitem"
                                       className="dropdown-item"
                                       onClick={() => window.alert("Account status can be managed from the parent profile page.")}
                                     >
@@ -288,6 +342,8 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
                                   return (
                                     <button
                                       key={aIdx}
+                                      type="button"
+                                      role="menuitem"
                                       className="dropdown-item"
                                       onClick={() => {
                                         action.onClick(item);
@@ -301,7 +357,7 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
                                 }
 
                                 return (
-                                  <button key={aIdx} className="dropdown-item" onClick={() => handleOpenEdit(item)}>
+                                  <button type="button" key={aIdx} role="menuitem" className="dropdown-item" onClick={() => handleOpenEdit(item)}>
                                     <ActionIcon size={16} />
                                     <span>{action.label}</span>
                                   </button>
@@ -357,22 +413,24 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
       {/* 5. Add / Edit Modal */}
       {(isAddModalOpen || editModal.isOpen) && (
         <div className="modal-overlay" onClick={closeModals}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+          <div ref={editDialogRef} className="modal-content" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="generic-edit-dialog-title" tabIndex={-1}>
             <div className="modal-header">
-              <h2>{editModal.isOpen ? `Edit ${config.singularName}` : `Add New ${config.singularName}`}</h2>
-              <button className="modal-close" onClick={closeModals}><X size={20} /></button>
+              <h2 id="generic-edit-dialog-title">{editModal.isOpen ? `Edit ${config.singularName}` : `Add New ${config.singularName}`}</h2>
+              <button type="button" className="modal-close" onClick={closeModals} aria-label="Close dialog"><X size={20} /></button>
             </div>
             <div className="modal-body">
               <div className="form-grid">
                 {config.formFields.map((field, idx) => (
                   <div key={idx} className={`form-group ${field.fullWidth ? "full-width" : ""}`}>
-                    <label className="form-label">{field.label}</label>
+                    <label className="form-label" htmlFor={`generic-field-${field.name}`}>{field.label}</label>
                     {field.type === "select" ? (
                       <select
+                        id={`generic-field-${field.name}`}
                         name={field.name}
                         className="form-select"
                         value={formData[field.name] || ""}
                         onChange={handleFormChange}
+                        required={Boolean(field.required)}
                       >
                         <option value="">Select {field.label}</option>
                         {field.options.map((opt, oIdx) => (
@@ -381,12 +439,14 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
                       </select>
                     ) : (
                       <input
+                        id={`generic-field-${field.name}`}
                         type={field.type || "text"}
                         name={field.name}
                         className="form-input"
                         placeholder={field.placeholder || `Enter ${field.label}`}
                         value={formData[field.name] || ""}
                         onChange={handleFormChange}
+                        required={Boolean(field.required)}
                       />
                     )}
                   </div>
@@ -406,10 +466,10 @@ export default function GenericListPage({ config, initialData, onDataChange }) {
       {/* 6. View Modal */}
       {viewModal.isOpen && (
         <div className="modal-overlay" onClick={closeModals}>
-          <div className="modal-content view-modal" onClick={(e) => e.stopPropagation()}>
+          <div ref={viewDialogRef} className="modal-content view-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="generic-view-dialog-title" tabIndex={-1}>
             <div className="modal-header">
-              <h2>View {config.singularName}</h2>
-              <button className="modal-close" onClick={closeModals}><X size={20} /></button>
+              <h2 id="generic-view-dialog-title">View {config.singularName}</h2>
+              <button type="button" className="modal-close" onClick={closeModals} aria-label="Close dialog"><X size={20} /></button>
             </div>
             <div className="modal-body">
               <div className="view-grid">

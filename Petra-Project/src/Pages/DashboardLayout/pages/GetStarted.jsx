@@ -224,7 +224,7 @@ export default function GetStarted() {
   const firstName = getFirstName(userInfo) || "there";
 
   return (
-    <main className="gs">
+    <div className="gs">
       <OnboardingHero
         firstName={firstName}
         firstStep={SETUP_STEPS[0]}
@@ -233,7 +233,7 @@ export default function GetStarted() {
       <SetupSteps />
 
       <SupportCallout />
-    </main>
+    </div>
   );
 }
 

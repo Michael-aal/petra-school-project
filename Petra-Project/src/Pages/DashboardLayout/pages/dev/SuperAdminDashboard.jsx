@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   AlertTriangle,
@@ -23,6 +23,7 @@ import { UserContext } from "../../../../context/UserContext";
 import { SchoolContext } from "../../../../context/SchoolContext";
 import { authApi } from "../../../../services/authApi";
 import { superAdminApi } from "../../../../services/superAdminApi";
+import useDialogAccessibility from "../../../../hooks/useDialogAccessibility";
 import { normalizeRole } from "../../../../utils/roleAccess";
 import { getDisplayName, normalizeUser } from "../../../../utils/userProfile";
 import DashboardWidget from "../../../../components/dashboard/DashboardWidget";
@@ -228,6 +229,15 @@ function CreateSchoolModal({ open, onClose, onSubmit, saving }) {
     logo: "",
   });
   const [error, setError] = useState("");
+  const dialogRef = useRef(null);
+  const nameRef = useRef(null);
+
+  useDialogAccessibility({
+    open,
+    onClose,
+    dialogRef,
+    initialFocusRef: nameRef,
+  });
 
   useEffect(() => {
     if (!open) {
@@ -269,34 +279,34 @@ function CreateSchoolModal({ open, onClose, onSubmit, saving }) {
   if (!open) return null;
 
   return (
-    <div className="superadmin-modal-backdrop" role="dialog" aria-modal="true">
-      <div className="superadmin-modal">
+    <div className="superadmin-modal-backdrop">
+      <div ref={dialogRef} className="superadmin-modal" role="dialog" aria-modal="true" aria-labelledby="create-school-title" tabIndex={-1}>
         <div className="superadmin-modal-head">
           <div>
-            <h3>Create School</h3>
+            <h3 id="create-school-title">Create School</h3>
             <p>Add a new school to the platform.</p>
           </div>
           <button type="button" className="superadmin-icon-btn" onClick={onClose} aria-label="Close modal">
             <X size={18} />
           </button>
         </div>
-        {error ? <div className="superadmin-alert error">{error}</div> : null}
+        {error ? <div id="create-school-error" className="superadmin-alert error" role="alert" aria-live="assertive">{error}</div> : null}
         <form className="superadmin-form" onSubmit={submit}>
-          <input name="name" placeholder="School name *" value={form.name} onChange={handleChange} />
-          <input name="address" placeholder="Address" value={form.address} onChange={handleChange} />
-          <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} />
-          <input name="phone" placeholder="Phone" value={form.phone} onChange={handleChange} />
-          <input name="website" placeholder="Website" value={form.website} onChange={handleChange} />
-          <input name="country" placeholder="Country" value={form.country} onChange={handleChange} />
-          <input name="state" placeholder="State" value={form.state} onChange={handleChange} />
-          <input name="city" placeholder="City" value={form.city} onChange={handleChange} />
-          <input name="timezone" placeholder="Timezone" value={form.timezone} onChange={handleChange} />
-          <input name="logo" placeholder="Logo URL" value={form.logo} onChange={handleChange} />
+          <input ref={nameRef} name="name" placeholder="School name *" aria-label="School name" value={form.name} onChange={handleChange} required aria-invalid={Boolean(error)} aria-describedby={error ? "create-school-error" : undefined} />
+          <input name="address" placeholder="Address" aria-label="Address" value={form.address} onChange={handleChange} />
+          <input name="email" type="email" placeholder="Email" aria-label="Email" value={form.email} onChange={handleChange} />
+          <input name="phone" placeholder="Phone" aria-label="Phone" value={form.phone} onChange={handleChange} />
+          <input name="website" placeholder="Website" aria-label="Website" value={form.website} onChange={handleChange} />
+          <input name="country" placeholder="Country" aria-label="Country" value={form.country} onChange={handleChange} />
+          <input name="state" placeholder="State" aria-label="State" value={form.state} onChange={handleChange} />
+          <input name="city" placeholder="City" aria-label="City" value={form.city} onChange={handleChange} />
+          <input name="timezone" placeholder="Timezone" aria-label="Timezone" value={form.timezone} onChange={handleChange} />
+          <input name="logo" placeholder="Logo URL" aria-label="Logo URL" value={form.logo} onChange={handleChange} />
           <div className="superadmin-modal-actions">
             <button type="button" className="secondary" onClick={onClose}>
               Cancel
             </button>
-            <button type="submit" disabled={saving}>
+            <button type="submit" disabled={saving} aria-busy={saving}>
               Create School
             </button>
           </div>

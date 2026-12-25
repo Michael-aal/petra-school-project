@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Filter, Plus, RefreshCcw, Search, ReceiptText, Pencil, Trash2, Eye } from "lucide-react";
 import { financeApi } from "../../../../services/financeApi";
 import { studentApi } from "../../../../services/studentApi";
 import { useToasts } from "../../../../context/ToastContext";
+import useDialogAccessibility from "../../../../hooks/useDialogAccessibility";
 import "../page-styles/PaymentsPage.css";
 
 const emptyForm = {
@@ -38,6 +39,13 @@ export default function PaymentsPage() {
   const [status, setStatus] = useState("");
   const [date, setDate] = useState("");
   const [activeModal, setActiveModal] = useState({ type: null, payment: null });
+  const modalDialogRef = useRef(null);
+
+  useDialogAccessibility({
+    open: Boolean(activeModal.type),
+    onClose: () => setActiveModal({ type: null, payment: null }),
+    dialogRef: modalDialogRef,
+  });
   const [form, setForm] = useState(emptyForm);
 
   const loadStudents = async () => {
@@ -350,10 +358,10 @@ export default function PaymentsPage() {
 
       {activeModal.type ? (
         <div className="modal-overlay" onClick={() => setActiveModal({ type: null, payment: null })}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+          <div ref={modalDialogRef} className="modal-content" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="payment-dialog-title" tabIndex={-1}>
             <div className="modal-header">
-              <h2>{activeModal.type === "create" ? "Record Payment" : activeModal.type === "edit" ? "Edit Payment" : "Payment Details"}</h2>
-              <button type="button" className="modal-close" onClick={() => setActiveModal({ type: null, payment: null })}>×</button>
+              <h2 id="payment-dialog-title">{activeModal.type === "create" ? "Record Payment" : activeModal.type === "edit" ? "Edit Payment" : "Payment Details"}</h2>
+              <button type="button" className="modal-close" onClick={() => setActiveModal({ type: null, payment: null })} aria-label="Close payment dialog">×</button>
             </div>
 
             <div className="modal-body">
@@ -396,7 +404,7 @@ export default function PaymentsPage() {
                 <form onSubmit={submit} className="form-grid">
                   <label className="form-group full-width">
                     <span className="form-label">Student</span>
-                    <select className="form-select" name="studentId" value={form.studentId} onChange={handleChange}>
+                    <select className="form-select" name="studentId" value={form.studentId} onChange={handleChange} required>
                       <option value="">Select a student</option>
                       {filteredStudents.map((student) => (
                         <option key={student.id} value={student.id}>{student.name} - {student.className || "No class"}</option>
@@ -417,7 +425,7 @@ export default function PaymentsPage() {
                   </label>
                   <label className="form-group">
                     <span className="form-label">Amount</span>
-                    <input className="form-input" type="number" min="0" step="0.01" name="amount" value={form.amount} onChange={handleChange} />
+                    <input className="form-input" type="number" min="0" step="0.01" name="amount" value={form.amount} onChange={handleChange} required />
                   </label>
                   <label className="form-group">
                     <span className="form-label">Paid Date</span>
@@ -437,7 +445,7 @@ export default function PaymentsPage() {
                   </label>
                   <div className="form-group full-width form-actions">
                     <button type="button" className="btn-ghost" onClick={() => setActiveModal({ type: null, payment: null })}>Cancel</button>
-                    <button type="submit" className="btn-primary" disabled={saving}>{saving ? "Saving..." : "Save Payment"}</button>
+                    <button type="submit" className="btn-primary" disabled={saving} aria-busy={saving}>{saving ? "Saving..." : "Save Payment"}</button>
                   </div>
                 </form>
               )}

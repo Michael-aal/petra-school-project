@@ -70,7 +70,12 @@ export function ToastViewport() {
       {toasts.map((toast) => {
         const IconComponent = TONE_ICONS[toast.tone] || Info;
         return (
-          <article key={toast.id} className={`petra-toast petra-toast-${toast.tone}`}>
+          <article
+            key={toast.id}
+            className={`petra-toast petra-toast-${toast.tone}`}
+            role={toast.tone === "error" ? "alert" : "status"}
+            aria-live={toast.tone === "error" ? "assertive" : "polite"}
+          >
             <div className="petra-toast-icon">
               <IconComponent size={18} />
             </div>

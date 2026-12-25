@@ -121,7 +121,7 @@ export default function PortalLinksPage() {
   ];
 
   return (
-    <main className="portal-links-page">
+    <div className="portal-links-page">
       <header className="applicant-links-header">
         <div className="applicant-links-heading-icon"><Link2 size={24} /></div>
         <div>
@@ -185,6 +185,6 @@ export default function PortalLinksPage() {
         </div>
         <GenericListPage config={parentsConfig} initialData={parents} />
       </section>
-    </main>
+    </div>
   );
 }

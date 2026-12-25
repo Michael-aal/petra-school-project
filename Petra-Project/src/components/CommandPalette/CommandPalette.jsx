@@ -24,6 +24,7 @@ import {
   MessageSquare,
   Building2
 } from "lucide-react";
+import useDialogAccessibility from "../../hooks/useDialogAccessibility";
 import "./CommandPalette.css";
 
 const commandItems = [
@@ -56,7 +57,15 @@ export default function CommandPalette({ isOpen, onClose, role = "principal" }) 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
   const listRef = useRef(null);
+  const dialogRef = useRef(null);
   const navigate = useNavigate();
+
+  useDialogAccessibility({
+    open: isOpen,
+    onClose,
+    dialogRef,
+    initialFocusRef: inputRef,
+  });
 
   const normalizedRole = String(role || "").toLowerCase().replace(/[\s-]+/g, "_");
   const roleItems = normalizedRole === "principal" || normalizedRole === "admin"
@@ -136,8 +145,8 @@ export default function CommandPalette({ isOpen, onClose, role = "principal" }) 
   const categories = Array.from(new Set(filteredItems.map((item) => item.category)));
 
   return (
-    <div className="petra-palette-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="Global Command Palette">
-      <div className="petra-palette-dialog" onClick={(e) => e.stopPropagation()}>
+    <div className="petra-palette-backdrop" onClick={onClose}>
+      <div ref={dialogRef} className="petra-palette-dialog" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Global Command Palette" tabIndex={-1}>
         {/* Search Input Bar */}
         <div className="petra-palette-header">
           <Search size={20} className="palette-search-icon" />
@@ -146,6 +155,16 @@ export default function CommandPalette({ isOpen, onClose, role = "principal" }) 
             type="text"
             className="palette-input"
             placeholder="Search modules, quick actions, or records..."
+            aria-label="Search command palette"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="petra-palette-results"
+            aria-autocomplete="list"
+            aria-activedescendant={
+              filteredItems[selectedIndex]
+                ? `petra-palette-item-${filteredItems[selectedIndex].id}`
+                : undefined
+            }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -159,9 +178,9 @@ export default function CommandPalette({ isOpen, onClose, role = "principal" }) 
         </div>
 
         {/* Results List */}
-        <div className="petra-palette-body" ref={listRef}>
+        <div id="petra-palette-results" className="petra-palette-body" ref={listRef} role="listbox" aria-label="Command palette results">
           {filteredItems.length === 0 ? (
-            <div className="palette-empty">
+            <div className="palette-empty" role="status" aria-live="polite">
               <HelpCircle size={28} />
               <strong>No matching actions found</strong>
               <p>Try searching for "attendance", "fees", "cbt", or "enroll".</p>
@@ -179,11 +198,16 @@ export default function CommandPalette({ isOpen, onClose, role = "principal" }) 
                       const isSelected = globalIndex === selectedIndex;
 
                       return (
-                        <div
+                        <button
+                          type="button"
                           key={item.id}
+                          id={`petra-palette-item-${item.id}`}
                           className={`palette-item ${isSelected ? "is-selected" : ""}`}
                           onClick={() => handleSelect(item)}
                           onMouseEnter={() => setSelectedIndex(globalIndex)}
+                          role="option"
+                          aria-selected={isSelected}
+                          tabIndex={-1}
                         >
                           <div className="palette-item-icon">
                             <Icon size={16} />
@@ -194,7 +218,7 @@ export default function CommandPalette({ isOpen, onClose, role = "principal" }) 
                           </div>
                           {item.shortcut && <span className="palette-shortcut-key">{item.shortcut}</span>}
                           <ArrowRight size={14} className="palette-item-arrow" />
-                        </div>
+                        </button>
                       );
                     })}
                 </div>

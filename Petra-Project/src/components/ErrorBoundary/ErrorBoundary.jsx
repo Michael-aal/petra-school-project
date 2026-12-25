@@ -6,6 +6,7 @@ export class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
     this.state = { hasError: false, error: null };
+    this.errorRef = React.createRef();
   }
 
   static getDerivedStateFromError(error) {
@@ -14,6 +15,7 @@ export class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     console.error("Petra ErrorBoundary caught an unhandled error:", error, errorInfo);
+    window.requestAnimationFrame(() => this.errorRef.current?.focus());
   }
 
   handleReset = () => {
@@ -23,7 +25,7 @@ export class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="petra-error-boundary-container" role="alert">
+        <div ref={this.errorRef} className="petra-error-boundary-container" role="alert" tabIndex={-1}>
           <div className="petra-error-card">
             <div className="petra-error-icon-wrapper">
               <AlertOctagon size={32} />
