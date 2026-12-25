@@ -4,22 +4,22 @@
  */
 
 :root {
-  --petra-white: #ffffff;
-  --petra-canvas: #f7f9fc;
-  --petra-navy: #0f2747;
-  --petra-navy-2: #163a63;
-  --petra-blue: #2563eb;
-  --petra-blue-hover: #1d4ed8;
-  --petra-blue-soft: #eff6ff;
-  --petra-ink: #10233f;
-  --petra-muted: #64748b;
-  --petra-border: #e2e8f0;
-  --petra-success: #16a34a;
-  --petra-warning: #1877F2;
-  --petra-danger: #dc2626;
-  --petra-info: #2563eb;
-  --petra-shadow: 0 10px 30px rgba(15, 39, 71, .06);
-  --petra-shadow-lg: 0 18px 45px rgba(15, 39, 71, .10);
+  --petra-white: var(--petra-color-white);
+  --petra-canvas: var(--petra-color-canvas);
+  --petra-navy: var(--petra-color-navy);
+  --petra-navy-2: var(--petra-color-navy-strong);
+  --petra-blue: var(--petra-color-primary);
+  --petra-blue-hover: var(--petra-color-primary-hover);
+  --petra-blue-soft: var(--petra-color-primary-soft);
+  --petra-ink: var(--petra-color-text);
+  --petra-muted: var(--petra-color-muted);
+  --petra-border: var(--petra-color-border);
+  --petra-success: var(--petra-color-success);
+  --petra-warning: var(--petra-color-warning);
+  --petra-danger: var(--petra-color-danger);
+  --petra-info: var(--petra-color-info);
+  --petra-shadow: var(--petra-shadow-card);
+  --petra-shadow-lg: var(--petra-elevation-lg);
 
   --app-bg: var(--petra-canvas);
   --app-surface: var(--petra-white);
@@ -660,16 +660,16 @@ body[data-theme="light"] {
 html[data-theme="dark"],
 body[data-theme="dark"] {
   color-scheme: dark;
-  --petra-white: #131f33;
-  --petra-canvas: #090f1c;
-  --petra-navy: #f8fafc;
-  --petra-navy-2: #e2e8f0;
-  --petra-blue: #60a5fa;
-  --petra-blue-hover: #93c5fd;
-  --petra-blue-soft: #163e75;
-  --petra-ink: #f8fafc;
-  --petra-muted: #a9b8cd;
-  --petra-border: #26364d;
+  --petra-white: var(--petra-color-white);
+  --petra-canvas: var(--petra-color-canvas);
+  --petra-navy: var(--petra-color-navy);
+  --petra-navy-2: var(--petra-color-navy-strong);
+  --petra-blue: var(--petra-color-primary);
+  --petra-blue-hover: var(--petra-color-primary-hover);
+  --petra-blue-soft: var(--petra-color-primary-soft);
+  --petra-ink: var(--petra-color-text);
+  --petra-muted: var(--petra-color-muted);
+  --petra-border: var(--petra-color-border);
   --petra-shadow: 0 10px 30px rgba(0, 0, 0, .18);
 
   --petra-bg: #090f1c;
@@ -682,10 +682,10 @@ body[data-theme="dark"] {
   --petra-primary: #3b82f6;
   --petra-primary-hover: #60a5fa;
   --petra-primary-soft: #163e75;
-  --petra-success: #4ade80;
-  --petra-warning: #fbbf24;
-  --petra-danger: #f87171;
-  --petra-info: #60a5fa;
+  --petra-success: var(--petra-color-success);
+  --petra-warning: var(--petra-color-warning);
+  --petra-danger: var(--petra-color-danger);
+  --petra-info: var(--petra-color-info);
   --app-bg: var(--petra-bg);
   --app-surface: var(--petra-surface);
   --app-surface-strong: var(--petra-surface-muted);

@@ -1,0 +1,15 @@
+/* Petra stylesheet entry point.
+ * Keep global CSS ordering explicit here instead of scattering it through main.jsx.
+ * Legacy filenames are retained for compatibility until their page rules are migrated.
+ */
+@import "../index.css";
+@import "./petra-tokens.css";
+@import "./nuvora-theme.css";
+@import "./nuvora-minimal.css";
+@import "./petra-responsive.css";
+@import "./petra-theme.css";
+@import "./petra-universal.css";
+@import "./nuvora-components-audit.css";
+@import "./nuvora-dark-mode-audit.css";
+@import "./nuvora-button-contrast-audit.css";
+@import "./petra-design-system.css";
