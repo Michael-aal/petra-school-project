@@ -15,24 +15,24 @@ html[data-theme] :where(.long-text, .url-text, .identifier-text, [data-overflow-
 
 /* Shared tokens */
 html[data-theme] {
-  --nv-blue: #1877f2;
-  --nv-blue-hover: #0f5dcc;
-  --nv-radius-card: 16px;
-  --nv-radius-control: 11px;
-  --nv-shadow-card: 0 5px 20px rgba(15, 23, 42, .055);
-  --nv-shadow-hover: 0 12px 28px rgba(15, 23, 42, .10);
-  --nv-border: #e2e8f0;
-  --nv-surface: #ffffff;
-  --nv-surface-soft: #f8fafc;
-  --nv-text: #111827;
-  --nv-muted: #64748b;
+  --nv-blue: var(--petra-color-primary);
+  --nv-blue-hover: var(--petra-color-primary-hover);
+  --nv-radius-card: var(--petra-radius-card);
+  --nv-radius-control: var(--petra-radius-md);
+  --nv-shadow-card: var(--petra-shadow-card);
+  --nv-shadow-hover: var(--petra-shadow-lg);
+  --nv-border: var(--petra-color-border);
+  --nv-surface: var(--petra-color-white);
+  --nv-surface-soft: var(--petra-surface-strong);
+  --nv-text: var(--petra-color-text);
+  --nv-muted: var(--petra-color-muted);
 }
 html[data-theme="dark"] {
-  --nv-border: #293a53;
-  --nv-surface: #131f33;
-  --nv-surface-soft: #0f172a;
-  --nv-text: #f1f5f9;
-  --nv-muted: #a9b8cd;
+  --nv-border: var(--petra-color-border);
+  --nv-surface: var(--petra-color-white);
+  --nv-surface-soft: var(--petra-surface-strong);
+  --nv-text: var(--petra-color-text);
+  --nv-muted: var(--petra-color-muted);
   --nv-shadow-card: 0 6px 20px rgba(0, 0, 0, .18);
   --nv-shadow-hover: 0 12px 28px rgba(0, 0, 0, .28);
 }
