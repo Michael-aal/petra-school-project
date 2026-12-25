@@ -58,7 +58,7 @@
     "rate-limit-redis": "^6.0.0",
     "rate-limiter-flexible": "^11.0.0",
     "redlock": "^5.0.0-beta.2",
-    "resend": "^6.27.0",
+    "resend": "^6.50.0",
     "web-push": "^3.6.7",
     "zod": "^4.4.3"
   },
