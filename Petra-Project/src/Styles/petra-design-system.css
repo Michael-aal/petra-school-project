@@ -1,19 +1,19 @@
 /* Petra shared dashboard design contract.
    Presentation-only layer: keeps existing routes, data and workflows unchanged. */
 :root {
-  --petra-font-family: "Manrope", "Inter", "Segoe UI", system-ui, sans-serif;
-  --petra-font-page-title: 1.875rem;
-  --petra-font-section-title: 1.25rem;
-  --petra-font-card-title: 1rem;
-  --petra-font-body: 0.9375rem;
-  --petra-font-secondary: 0.8125rem;
-  --petra-font-meta: 0.75rem;
-  --petra-card-radius: 12px;
+  --petra-font-family: var(--petra-font-family);
+  --petra-font-page-title: var(--petra-font-page-title);
+  --petra-font-section-title: var(--petra-font-section-title);
+  --petra-font-card-title: var(--petra-font-card-title);
+  --petra-font-body: var(--petra-font-body);
+  --petra-font-secondary: var(--petra-font-secondary);
+  --petra-font-meta: var(--petra-font-meta);
+  --petra-card-radius: var(--petra-radius-card);
   --petra-card-padding: 18px;
-  --petra-card-border: #e2e8f0;
-  --petra-card-bg: #ffffff;
-  --petra-card-shadow: 0 2px 8px rgba(15, 39, 71, 0.045);
-  --petra-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  --petra-card-border: var(--petra-color-border);
+  --petra-card-bg: var(--petra-color-white);
+  --petra-card-shadow: var(--petra-shadow-card);
+  --petra-focus-ring: var(--petra-focus-ring);
 }
 
 html[data-theme="dark"] {
