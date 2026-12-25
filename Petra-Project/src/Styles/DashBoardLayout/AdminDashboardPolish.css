@@ -302,6 +302,17 @@
   --tn-text-muted: #8A8D91;
   --tn-danger: #E41E3F;
 }
+[data-theme="dark"] .dashboard-shell.admin-workspace .tn-root {
+  --tn-bar-bg: #061226;
+  --tn-btn-bg: #0d2241;
+  --tn-btn-bg-hover: #16365f;
+  --tn-border: #1c385b;
+  --tn-icon: #eaf3ff;
+  --tn-text: #f4f8ff;
+  --tn-text-2: #b4c5dc;
+  --tn-text-muted: #8fa8c8;
+  --tn-danger: #f87171;
+}
 .dashboard-shell.admin-workspace .tn-root button:focus-visible {
   outline-color: #1877F2;
 }

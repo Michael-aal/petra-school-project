@@ -1893,3 +1893,86 @@
   .auth-shell--parent-register .auth-form > *,
   .auth-shell--staff-register .auth-form > * { grid-column:1 / -1; }
 }
+
+
+/* =========================================================
+   DARK MODE
+   Keep auth surfaces in the shared Petra navy palette.
+   ========================================================= */
+
+html[data-theme="dark"] .auth-page {
+  --auth-white: #091a33;
+  --auth-canvas: #030914;
+  --auth-navy: #0d2241;
+  --auth-navy-2: #112b50;
+  --auth-blue: #78b5ff;
+  --auth-blue-hover: #b7d9ff;
+  --auth-blue-soft: #0d2241;
+  --auth-blue-border: #294b73;
+  --auth-ink: #f4f8ff;
+  --auth-muted: #b4c5dc;
+  --auth-border: #1c385b;
+  --auth-danger: #fca5a5;
+  --auth-danger-soft: #321b27;
+  --auth-danger-border: #713342;
+  --auth-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+  --auth-shadow-lg: 0 18px 45px rgba(0, 0, 0, 0.34);
+  background: var(--auth-canvas);
+  color: var(--auth-ink);
+}
+
+html[data-theme="dark"] body .auth-page:not(:has(.registration-choice-grid)) .auth-shell {
+  background: #061226;
+  border-color: var(--auth-border);
+  box-shadow: var(--auth-shadow-lg);
+}
+
+html[data-theme="dark"] body .auth-page:not(:has(.registration-choice-grid)) .auth-form {
+  background: var(--auth-white);
+  border-color: var(--auth-border);
+  box-shadow: var(--auth-shadow);
+}
+
+html[data-theme="dark"] body .auth-page .auth-input-wrap {
+  background: #061226;
+  border-color: var(--auth-blue-border);
+}
+
+html[data-theme="dark"] body .auth-page .auth-input-wrap:focus-within {
+  border-color: var(--auth-blue);
+  box-shadow: 0 0 0 3px rgba(120, 181, 255, 0.22);
+}
+
+html[data-theme="dark"] body .auth-page .auth-input-wrap input,
+html[data-theme="dark"] body .auth-page .auth-input-wrap select,
+html[data-theme="dark"] body .auth-page .auth-input-wrap textarea {
+  color: var(--auth-ink);
+}
+
+html[data-theme="dark"] body .auth-page .auth-input-wrap input::placeholder,
+html[data-theme="dark"] body .auth-page .auth-input-wrap textarea::placeholder {
+  color: #8fa8c8;
+  opacity: 1;
+}
+
+html[data-theme="dark"] body .auth-page .auth-theme-btn {
+  background: #061226;
+  border-color: var(--auth-border);
+  color: var(--auth-muted);
+}
+
+html[data-theme="dark"] body .auth-page .auth-theme-btn:hover {
+  background: var(--auth-blue-soft);
+  border-color: var(--auth-blue-border);
+  color: var(--auth-blue);
+}
+
+html[data-theme="dark"] body .auth-page .auth-alert {
+  background: var(--auth-danger-soft);
+  border-color: var(--auth-danger-border);
+  color: var(--auth-danger);
+}
+
+html[data-theme="dark"] body .auth-page .auth-field small {
+  color: var(--auth-danger);
+}

@@ -14,7 +14,6 @@ import "./Styles/nuvora-components-audit.css";
 import "./Styles/nuvora-dark-mode-audit.css";
 import "./Styles/nuvora-button-contrast-audit.css";
 import "./Styles/petra-design-system.css";
-import "./Styles/Sigin/auth-redesign.css";
 import { applyTheme } from "./utils/theme.js";
 applyTheme();
 createRoot(document.getElementById("root")).render(
