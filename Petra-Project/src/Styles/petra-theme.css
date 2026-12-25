@@ -19,7 +19,7 @@
   --petra-danger: var(--petra-color-danger);
   --petra-info: var(--petra-color-info);
   --petra-shadow: var(--petra-shadow-card);
-  --petra-shadow-lg: var(--petra-shadow-lg);
+  --petra-shadow-lg: var(--petra-elevation-lg);
 
   --app-bg: var(--petra-canvas);
   --app-surface: var(--petra-white);
