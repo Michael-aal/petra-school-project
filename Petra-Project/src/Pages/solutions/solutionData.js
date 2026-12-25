@@ -16,177 +16,251 @@ export const solutionGroups = [
   {
     header: "For Schools",
     items: [
-      { title: "School OS", path: "/solution/school-os", desc: "Core operations and campus control" },
-      { title: "Financial Management", path: "/solution/financial-management", desc: "Fees, reconciliation and cashflow" },
-      { title: "CBT Engine", path: "/solution/cbt-engine", desc: "Digital assessments and exam flow" },
+      { title: "School OS", path: "/solution/school-os", desc: "Core operations and campus management" },
+      { title: "Financial Management", path: "/solution/financial-management", desc: "Fees, payments and financial visibility" },
+      { title: "CBT Engine", path: "/solution/cbt-engine", desc: "Digital assessments and exam workflows" },
     ],
   },
   {
     header: "For Parents",
     items: [
-      { title: "Nuvora Pay", path: "/solution/petra-pay", desc: "Fast tuition payments" },
-      { title: "FlexPay", path: "/solution/flexpay", desc: "Installment fee plans" },
-      { title: "Performance", path: "/solution/performance", desc: "Track progress and updates" },
+      { title: "Nuvora Pay", path: "/solution/petra-pay", desc: "School fee payments and receipts" },
+      { title: "FlexPay", path: "/solution/flexpay", desc: "Structured installment payment plans" },
+      { title: "Performance", path: "/solution/performance", desc: "Academic updates and progress" },
     ],
   },
   {
     header: "For Students",
     items: [
-      { title: "AI Study App", path: "/solution/ai-study-app", desc: "AI tutoring and practice" },
-      { title: "Learning Hub", path: "/solution/learning-hub", desc: "Timetables, tasks and growth" },
-      { title: "Digital Library", path: "/solution/digital-library", desc: "Knowledge and references" },
+      { title: "AI Study App", path: "/solution/ai-study-app", desc: "AI-supported study and practice" },
+      { title: "Learning Hub", path: "/solution/learning-hub", desc: "Timetables, tasks and learning tools" },
+      { title: "Digital Library", path: "/solution/digital-library", desc: "Learning materials and references" },
     ],
   },
   {
     header: "For Teachers",
     items: [
-      { title: "Teacher Workspace", path: "/solution/teacher-workspace", desc: "Classroom command center" },
-      { title: "Lesson Planner", path: "/solution/lesson-planner", desc: "Plan lessons faster" },
-      { title: "Assessment Tools", path: "/solution/assessment-tools", desc: "Grade and analyze work" },
+      { title: "Teacher Workspace", path: "/solution/teacher-workspace", desc: "Classroom and teaching workflows" },
+      { title: "Lesson Planner", path: "/solution/lesson-planner", desc: "Plan and organize lessons" },
+      { title: "Assessment Tools", path: "/solution/assessment-tools", desc: "Create, grade and review assessments" },
     ],
   },
   {
     header: "For Administrators",
     items: [
-      { title: "School Analytics", path: "/solution/school-analytics", desc: "Insights across the school" },
-      { title: "Admissions", path: "/solution/admissions", desc: "Enroll with less friction" },
-      { title: "Communication Hub", path: "/solution/communication-hub", desc: "One place for updates" },
+      { title: "School Analytics", path: "/solution/school-analytics", desc: "School-wide operational insights" },
+      { title: "Admissions", path: "/solution/admissions", desc: "Applications and enrollment workflows" },
+      { title: "Communication Hub", path: "/solution/communication-hub", desc: "Announcements and school messaging" },
     ],
   },
 ];
 
 const sharedFaq = [
   {
-      question: "Can we switch modules later?",
-    answer: "Yes. Each solution page represents a focused module, but they are designed to work together inside the same Nuvora platform.",
+    question: "Can these modules work together?",
+    answer: "The modules are designed as parts of the wider Nuvora platform, so schools can connect the workflows that are relevant to their operations.",
   },
   {
-    question: "Is the layout responsive?",
-    answer: "Yes. The shared template adapts from one-column mobile stacks to wider desktop grids without changing the core flow.",
+    question: "Can people use Nuvora on mobile devices?",
+    answer: "The public website and application interfaces are designed to adapt to phones, tablets and desktop screens.",
   },
   {
-    question: "Can schools customize the experience?",
-    answer: "Yes. Copy, highlights, and call-to-action destinations can be adjusted per page without changing the component structure.",
+    question: "Can we learn more before getting started?",
+    answer: "Yes. Use the contact page to discuss your school's needs and arrange a product conversation.",
   },
 ];
 
 const baseFeatures = {
   "School OS": [
-    "Centralize attendance, profiles, classes and school records.",
-    "Streamline daily operations with a single dashboard.",
-    "Keep administrators, teachers and parents aligned.",
+    "Keep student, staff, class and school records in one workspace.",
+    "Coordinate everyday school administration and academic activity.",
+    "Give each role a focused view of the work they need to do.",
   ],
   "Financial Management": [
-    "Track collections, balances and settlement status in real time.",
-    "Simplify reconciliation and reduce manual finance work.",
-    "Support fee visibility across the school term.",
+    "Review fee collections, balances and payment records.",
+    "Organize invoices, extra fees and payment workflows.",
+    "Give finance teams a clearer view of school activity.",
   ],
   "CBT Engine": [
-    "Run digital tests with secure exam flows and scoring.",
-    "Support objective, theory and practice-based assessments.",
-    "Review outcomes instantly with cleaner reporting.",
+    "Organize digital tests and examination workflows.",
+    "Support assessment delivery and score review.",
+    "Keep results and examination records easier to follow.",
   ],
   "Nuvora Pay": [
-    "Accept school-related payments with a smooth parent experience.",
-    "Reduce friction between the school and family payment flow.",
-    "Keep receipts and payment history easy to access.",
+    "Give parents a clear route to review and pay school fees.",
+    "Keep payment status and transaction history accessible.",
+    "Make receipts easier to retrieve after a payment.",
   ],
   FlexPay: [
-    "Offer flexible installment plans for tuition and fees.",
-    "Help families stay on track without losing momentum.",
-    "Give finance teams predictable collection visibility.",
+    "Present installment plans with clear payment expectations.",
+    "Help families follow an agreed payment schedule.",
+    "Give school finance teams visibility into plan activity.",
   ],
   Performance: [
-    "Show progress snapshots and important milestones in one view.",
-    "Keep parents informed with timely updates and insights.",
-    "Turn academic signals into understandable actions.",
+    "Bring published academic updates into one view.",
+    "Help parents follow progress and important milestones.",
+    "Make school updates easier for families to understand.",
   ],
   "AI Study App": [
-    "Personalized practice and on-demand support for learners.",
-    "Translate difficult topics into step-by-step explanations.",
-    "Improve confidence before tests and classwork.",
+    "Give learners another way to explore difficult topics.",
+    "Support revision with guided explanations and practice.",
+    "Make study support available through a focused learning experience.",
   ],
   "Learning Hub": [
-    "Bring lessons, tasks and weekly structure into one place.",
-    "Keep students organized with a clear learning rhythm.",
-    "Make it easier to review what matters most.",
+    "Bring schedules, tasks and learning information together.",
+    "Help students keep track of their academic routine.",
+    "Make key learning resources easier to return to.",
   ],
   "Digital Library": [
-    "Provide a searchable collection of learning resources.",
-    "Support reading, revision and independent learning.",
-    "Keep knowledge accessible across devices.",
+    "Organize learning materials in a searchable collection.",
+    "Support reading, revision and independent study.",
+    "Keep useful resources accessible across devices.",
   ],
   "Teacher Workspace": [
-    "Plan, manage and deliver classes from a central workspace.",
-    "Reduce admin overhead so teachers can focus on teaching.",
-    "Align content, tasks and class records.",
+    "Bring class, student and teaching tasks into one workspace.",
+    "Coordinate attendance, assessments and classroom information.",
+    "Reduce unnecessary switching between daily teacher tasks.",
   ],
   "Lesson Planner": [
-    "Create weekly lessons with fewer repetitive steps.",
-    "Reuse structures and keep teaching plans consistent.",
-    "Make lesson prep more visual and collaborative.",
+    "Organize lesson plans around classes and subjects.",
+    "Keep teaching topics and preparation notes together.",
+    "Make planning activity easier to review and update.",
   ],
   "Assessment Tools": [
-    "Create, grade and analyze assessments more efficiently.",
-    "Spot learning gaps earlier with practical reporting.",
-    "Support both continuous assessment and exams.",
+    "Create and organize classroom assessments.",
+    "Record and review marks in a structured workflow.",
+    "Make assessment information easier to follow over time.",
   ],
   "School Analytics": [
-    "Turn school activity into clear operational insights.",
-    "Track trends across students, finance and academics.",
-    "Help leaders make faster decisions.",
+    "Bring academic, finance and operational information together.",
+    "Review activity through clear school-level summaries.",
+    "Support decisions with organized information.",
   ],
   Admissions: [
-    "Manage inquiries, applications and enrollment steps.",
-    "Reduce bottlenecks for families and staff.",
-    "Keep the admissions journey organized from start to finish.",
+    "Keep applicant information and enrollment steps organized.",
+    "Track the progress of applications through the school process.",
+    "Give staff a clearer view of admission activity.",
   ],
   "Communication Hub": [
-    "Send updates and coordinate across stakeholders.",
-    "Keep school messaging visible and structured.",
-    "Support announcements, reminders and follow-ups.",
+    "Organize announcements and school updates.",
+    "Keep messages and notifications within reach.",
+    "Support clearer communication across the school community.",
+  ],
+};
+
+const previewData = {
+  "School OS": [
+    { title: "School overview", description: "A central view of records and the activity that keeps school operations moving." },
+    { title: "People and records", description: "Keep student, staff and class information organized by role." },
+    { title: "Daily operations", description: "Bring common administrative tasks closer together." },
+  ],
+  "Financial Management": [
+    { title: "Finance overview", description: "Review key fee and payment activity in one place." },
+    { title: "Payment records", description: "Find transactions and follow their current status." },
+    { title: "Invoices and balances", description: "Keep billing information structured and accessible." },
+  ],
+  "CBT Engine": [
+    { title: "Exam workspace", description: "Organize assessments and examination activity." },
+    { title: "Question and test flow", description: "Keep exam content and delivery steps easy to follow." },
+    { title: "Results review", description: "Review submitted work and assessment outcomes." },
+  ],
+  "Nuvora Pay": [
+    { title: "Fees overview", description: "Give families a clear view of assigned fees and balances." },
+    { title: "Checkout journey", description: "Keep the payment process focused and understandable." },
+    { title: "Payment history", description: "Make transaction records and receipts easy to find." },
+  ],
+  FlexPay: [
+    { title: "Payment plan", description: "Present installment expectations in a clear schedule." },
+    { title: "Plan activity", description: "Follow payment progress against the agreed plan." },
+    { title: "Finance visibility", description: "Help teams understand the state of installment payments." },
+  ],
+  Performance: [
+    { title: "Progress overview", description: "Bring published learning updates into one place." },
+    { title: "Academic records", description: "Review scores and report information by learner." },
+    { title: "Family updates", description: "Make important school progress easier to understand." },
+  ],
+  "AI Study App": [
+    { title: "Study workspace", description: "Give learners a focused place to explore a topic." },
+    { title: "Guided explanations", description: "Break learning questions into more manageable steps." },
+    { title: "Revision practice", description: "Keep practice and study activity organized." },
+  ],
+  "Learning Hub": [
+    { title: "Learning overview", description: "Bring schedules and current learning tasks together." },
+    { title: "Weekly routine", description: "Help learners see what is coming up in their school week." },
+    { title: "Learning resources", description: "Keep useful materials close to the student's daily workflow." },
+  ],
+  "Digital Library": [
+    { title: "Library collection", description: "Organize learning materials in one searchable space." },
+    { title: "Reading workspace", description: "Make it easier to return to resources while studying." },
+    { title: "Saved materials", description: "Keep references and revision materials organized." },
+  ],
+  "Teacher Workspace": [
+    { title: "Teacher overview", description: "Bring classroom priorities and assigned work together." },
+    { title: "Class workspace", description: "Keep student, attendance and subject information close." },
+    { title: "Teaching activity", description: "Review assessments and classroom tasks in context." },
+  ],
+  "Lesson Planner": [
+    { title: "Planning overview", description: "Organize lesson preparation by class and subject." },
+    { title: "Lesson structure", description: "Keep topics and teaching notes in a consistent format." },
+    { title: "Weekly plan", description: "Review upcoming lessons and preparation priorities." },
+  ],
+  "Assessment Tools": [
+    { title: "Assessment overview", description: "Bring classroom assessments into one organized view." },
+    { title: "Marking workflow", description: "Keep grading activity and recorded marks structured." },
+    { title: "Results insight", description: "Review assessment outcomes and identify what needs attention." },
+  ],
+  "School Analytics": [
+    { title: "School snapshot", description: "Review organized information from across the school." },
+    { title: "Activity trends", description: "Bring recurring academic and operational activity into view." },
+    { title: "Decision support", description: "Make key information easier for school leaders to review." },
+  ],
+  Admissions: [
+    { title: "Admissions overview", description: "Review applicant activity and current enrollment stages." },
+    { title: "Application review", description: "Keep submitted information and review steps organized." },
+    { title: "Enrollment progress", description: "Follow each application through the admission journey." },
+  ],
+  "Communication Hub": [
+    { title: "Communication overview", description: "Keep important school updates visible to the right people." },
+    { title: "Announcements", description: "Organize school-wide notices and messages." },
+    { title: "Notifications", description: "Make new information easier to track and revisit." },
   ],
 };
 
 const solutionMeta = {
-  "School OS": { icon: School, accent: "#1877F2", eyebrow: "For Schools", badge: "Operations" },
-  "Financial Management": { icon: Wallet, accent: "#1877F2", eyebrow: "For Schools", badge: "Finance" },
-  "CBT Engine": { icon: ClipboardCheck, accent: "#1877F2", eyebrow: "For Schools", badge: "Assessment" },
-  "Nuvora Pay": { icon: ShieldCheck, accent: "#1877F2", eyebrow: "For Parents", badge: "Payments" },
-  FlexPay: { icon: Wallet, accent: "#1877F2", eyebrow: "For Parents", badge: "Installments" },
-  Performance: { icon: LineChart, accent: "#1877F2", eyebrow: "For Parents", badge: "Progress" },
-  "AI Study App": { icon: BookOpen, accent: "#1877F2", eyebrow: "For Students", badge: "AI Tutor" },
-  "Learning Hub": { icon: PanelsTopLeft, accent: "#1877F2", eyebrow: "For Students", badge: "Learning" },
-  "Digital Library": { icon: LibraryBig, accent: "#1877F2", eyebrow: "For Students", badge: "Library" },
-  "Teacher Workspace": { icon: LayoutDashboard, accent: "#1877F2", eyebrow: "For Teachers", badge: "Workspace" },
-  "Lesson Planner": { icon: SquarePen, accent: "#1877F2", eyebrow: "For Teachers", badge: "Planning" },
-  "Assessment Tools": { icon: ClipboardCheck, accent: "#1877F2", eyebrow: "For Teachers", badge: "Grading" },
-  "School Analytics": { icon: LineChart, accent: "#1877F2", eyebrow: "For Administrators", badge: "Insights" },
-  Admissions: { icon: School, accent: "#1877F2", eyebrow: "For Administrators", badge: "Enrollment" },
-  "Communication Hub": { icon: Megaphone, accent: "#1877F2", eyebrow: "For Administrators", badge: "Messaging" },
+  "School OS": { icon: School, accent: "#2563eb", eyebrow: "For schools", badge: "Operations" },
+  "Financial Management": { icon: Wallet, accent: "#2563eb", eyebrow: "For schools", badge: "Finance" },
+  "CBT Engine": { icon: ClipboardCheck, accent: "#2563eb", eyebrow: "For schools", badge: "Assessment" },
+  "Nuvora Pay": { icon: ShieldCheck, accent: "#2563eb", eyebrow: "For parents", badge: "Payments" },
+  FlexPay: { icon: Wallet, accent: "#2563eb", eyebrow: "For parents", badge: "Installments" },
+  Performance: { icon: LineChart, accent: "#2563eb", eyebrow: "For parents", badge: "Progress" },
+  "AI Study App": { icon: BookOpen, accent: "#2563eb", eyebrow: "For students", badge: "AI study" },
+  "Learning Hub": { icon: PanelsTopLeft, accent: "#2563eb", eyebrow: "For students", badge: "Learning" },
+  "Digital Library": { icon: LibraryBig, accent: "#2563eb", eyebrow: "For students", badge: "Library" },
+  "Teacher Workspace": { icon: LayoutDashboard, accent: "#2563eb", eyebrow: "For teachers", badge: "Workspace" },
+  "Lesson Planner": { icon: SquarePen, accent: "#2563eb", eyebrow: "For teachers", badge: "Planning" },
+  "Assessment Tools": { icon: ClipboardCheck, accent: "#2563eb", eyebrow: "For teachers", badge: "Grading" },
+  "School Analytics": { icon: LineChart, accent: "#2563eb", eyebrow: "For administrators", badge: "Insights" },
+  Admissions: { icon: School, accent: "#2563eb", eyebrow: "For administrators", badge: "Enrollment" },
+  "Communication Hub": { icon: Megaphone, accent: "#2563eb", eyebrow: "For administrators", badge: "Messaging" },
 };
 
 export function getSolutionData(title) {
   const meta = solutionMeta[title];
+  if (!meta) {
+    throw new Error(`Unknown Nuvora solution: ${title}`);
+  }
+
   return {
     title,
-    eyebrow: meta.eyebrow,
-    badge: meta.badge,
-    icon: meta.icon,
-    accent: meta.accent,
-    summary:
-      `A clean, responsive module for ${title.toLowerCase()} that fits the Nuvora school operating system with simple, structured workflows.`,
+    ...meta,
+    summary: `${title} brings its part of the school workflow into a more organized, connected experience inside Nuvora.`,
     highlights: baseFeatures[title],
     benefits: [
-      "Responsive sections that scale from mobile to desktop.",
-      "Reusable cards and structured content for consistent UX.",
-      "A clear conversion path with strong call-to-action placement.",
+      "Keep related information together instead of scattered across separate tools.",
+      "Give each user a clearer view of the tasks and information relevant to their role.",
+      "Make everyday activity easier to review, follow and manage.",
     ],
-    screenshots: [
-      "Dashboard overview placeholder",
-      "Mobile workflow placeholder",
-      "Analytics snapshot placeholder",
-    ],
+    screenshots: previewData[title],
     faq: sharedFaq,
   };
 }
