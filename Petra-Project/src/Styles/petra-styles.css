@@ -2,8 +2,8 @@
  * Keep global CSS ordering explicit here instead of scattering it through main.jsx.
  * Legacy filenames are retained for compatibility until their page rules are migrated.
  */
-@import "./petra-tokens.css";
 @import "../index.css";
+@import "./petra-tokens.css";
 @import "./nuvora-theme.css";
 @import "./nuvora-minimal.css";
 @import "./petra-responsive.css";
