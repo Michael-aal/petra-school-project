@@ -4,6 +4,7 @@ import { UserProvider } from "./context/UserContext.jsx";
 import { SchoolProvider } from "./context/SchoolContext.jsx";
 import { ToastProvider, ToastViewport } from "./context/ToastContext.jsx";
 import App from "./App.jsx";
+import "./Styles/petra-tokens.css";
 import "./index.css";
 import "./Styles/nuvora-theme.css";
 import "./Styles/nuvora-minimal.css";
