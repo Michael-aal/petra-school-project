@@ -111,7 +111,6 @@ const MessagesPage = lazy(() => import("./Pages/DashboardLayout/pages/communicat
 const SupportPage = lazy(() => import("./Pages/DashboardLayout/pages/communication/SupportPage"));
 const SettingsPage = lazy(() => import("./Pages/DashboardLayout/pages/SettingsPage"));
 const ParentDashboard = lazy(() => import("./Pages/DashboardLayout/pages/parent/ParentDashboard"));
-const StudentDashboard = lazy(() => import("./Pages/DashboardLayout/pages/student/StudentDashboard"));
 const ParentSectionPage = lazy(() => import("./Pages/DashboardLayout/pages/parent/ParentSectionPage"));
 const ParentFeesPage = lazy(() => import("./Pages/DashboardLayout/pages/parent/ParentFeesPage"));
 
@@ -224,14 +223,13 @@ function DashboardLay() {
   if (!userInfo?.email) return <Navigate to="/signin" replace />;
   const role = normalizeRole(userInfo?.role);
   const staffRole = ["teacher", "staff"].includes(role);
-  const portalRole = role === "parent";
-  const studentRole = role === "student";
+  const portalRole = ["parent", "student"].includes(role);
   const principalRole = role === "principal";
+  const superAdminRole = role === "super_admin";
   const wrongWorkspace =
-    (location.pathname.startsWith("/dashboard") && !principalRole) ||
+    (location.pathname.startsWith("/dashboard") && !principalRole && !superAdminRole) ||
     (location.pathname.startsWith("/staff") && !staffRole) ||
-    (location.pathname.startsWith("/portal") && !portalRole) ||
-    (location.pathname.startsWith("/student") && !studentRole);
+    (location.pathname.startsWith("/portal") && !portalRole);
   if (wrongWorkspace) {
     return <Navigate to={getDashboardPathForRole(role)} replace />;
   }
@@ -385,22 +383,14 @@ function App() {
               <Route path="/staff/results" element={<TeacherWorkspacePage activeView="results" />} />
               <Route path="/staff/announcements" element={<TeacherWorkspacePage activeView="announcements" />} />
               <Route path="/staff/notifications" element={<NotificationsPage />} />
-              <Route path="/staff/support" element={<SupportPage />} />
               <Route path="/staff/messages" element={<MessagesPage />} />
               <Route path="/staff/profile" element={<TeacherWorkspacePage activeView="profile" />} />
               <Route path="/staff/settings" element={<TeacherWorkspacePage activeView="settings" />} />
               <Route path="/staff/ask-nuvora" element={<AskNuvoraPage />} />
 
-              <Route path="/student" element={<Navigate to="/student/dashboard" replace />} />
-              <Route path="/student/notifications" element={<NotificationsPage />} />
-              <Route path="/student/ask-nuvora" element={<AskNuvoraPage />} />
-              <Route path="/student/*" element={<StudentDashboard />} />
-
               <Route path="/portal" element={<Navigate to="/portal/dashboard" replace />} />
               <Route path="/portal/ask-nuvora" element={<AskNuvoraPage />} />
               <Route path="/portal/dashboard" element={<ParentDashboard />} />
-              <Route path="/portal/notifications" element={<NotificationsPage />} />
-              <Route path="/portal/support" element={<SupportPage />} />
               <Route
                 path="/portal/children"
                 element={

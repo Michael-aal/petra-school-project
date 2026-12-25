@@ -83,40 +83,6 @@ const roleDashboardConfig = {
       "/portal/settings": { title: "Settings", description: "Theme and notification preferences.", sections: [{ title: "Settings", items: ["Theme", "Notifications"] }] },
     },
   },
-  student: {
-    routeBase: "/student",
-    title: "Student Dashboard",
-    subtitle: "Your learning space for subjects, assignments, attendance, and results.",
-    sidebar: buildSections([
-      { label: "Dashboard", href: "/student/dashboard", icon: LayoutDashboard },
-      { label: "My Subjects", href: "/student/subjects", icon: BookOpen },
-      { label: "Assignments", href: "/student/assignments", icon: ClipboardList },
-      { label: "Attendance", href: "/student/attendance", icon: ClipboardCheck },
-      { label: "Results", href: "/student/results", icon: FileText },
-      { label: "Report Cards", href: "/student/report-cards", icon: FileText },
-      { label: "Announcements", href: "/student/announcements", icon: Bell },
-      { label: "Messages", href: "/student/messages", icon: MessageSquare },
-      { label: "Profile", href: "/student/profile", icon: User },
-      { label: "Settings", href: "/student/settings", icon: Settings },
-    ]),
-    overview: [
-      { label: "Subjects", value: "—", note: "Enrolled subjects", icon: BookOpen },
-      { label: "Assignments", value: "—", note: "Upcoming work", icon: ClipboardList },
-      { label: "Attendance", value: "—", note: "This term", icon: ClipboardCheck },
-    ],
-    pages: {
-      "/student/subjects": { title: "My Subjects", description: "Subjects assigned to your student account.", sections: [{ title: "Subjects", items: ["Your enrolled subjects will appear here when available."] }] },
-      "/student/assignments": { title: "Assignments", description: "Review your classwork and homework.", sections: [{ title: "Assignments", items: ["Published assignments will appear here."] }] },
-      "/student/attendance": { title: "Attendance", description: "Review your school attendance records.", sections: [{ title: "Attendance", items: ["Your attendance records will appear here."] }] },
-      "/student/results": { title: "Results", description: "Review your published academic results.", sections: [{ title: "Results", items: ["Published results will appear here."] }] },
-      "/student/report-cards": { title: "Report Cards", description: "Access your published academic reports.", sections: [{ title: "Reports", items: ["Published report cards will appear here."] }] },
-      "/student/announcements": { title: "Announcements", description: "Read updates from your school.", sections: [{ title: "Announcements", items: ["School announcements will appear here."] }] },
-      "/student/messages": { title: "Messages", description: "School and teacher messages for your account.", sections: [{ title: "Messages", items: ["Your messages will appear here."] }] },
-      "/student/profile": { title: "My Profile", description: "View your student account details.", sections: [{ title: "Profile", items: ["Your profile details are managed by your school."] }] },
-      "/student/settings": { title: "Settings", description: "Manage your available account preferences.", sections: [{ title: "Settings", items: ["Your account preferences will appear here."] }] },
-      "/student/support": { title: "Student Support", description: "Get help with your student account.", sections: [{ title: "Support", items: ["Contact your school for assistance."] }] },
-    },
-  },
   staff: {
     routeBase: "/staff",
     title: "Staff Dashboard",
@@ -162,7 +128,7 @@ export function getDashboardRoleBase(pathname = "") {
   if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) return "principal";
   if (pathname.startsWith("/portal")) return "portal";
   if (pathname.startsWith("/parent")) return "portal";
-  if (pathname.startsWith("/student")) return "student";
+  if (pathname.startsWith("/student")) return "portal";
   if (pathname.startsWith("/staff")) return "staff";
   const nextSegment = pathname.split("/")[1] || "";
   const normalized = normalizeRole(nextSegment);
@@ -173,12 +139,8 @@ export function getDashboardRoleBase(pathname = "") {
 export function getDashboardConfigForRole(role = "") {
   const normalizedRole = normalizeRole(role);
 
-  if (role === "portal" || normalizedRole === "parent") {
+  if (role === "portal" || normalizedRole === "parent" || normalizedRole === "student") {
     return roleDashboardConfig.portal;
-  }
-
-  if (normalizedRole === "student") {
-    return roleDashboardConfig.student;
   }
 
   if (["principal", "admin"].includes(normalizedRole)) {

@@ -40,11 +40,8 @@ export function getDashboardPathForRole(role = "") {
   if (normalizedRole === "principal") {
     return "/dashboard";
   }
-  if (normalizedRole === "parent") {
+  if (normalizedRole === "parent" || normalizedRole === "student") {
     return "/portal/dashboard";
-  }
-  if (normalizedRole === "student") {
-    return "/student/dashboard";
   }
   return normalizedRole ? `/${normalizedRole}/dashboard` : "/signin";
 }
