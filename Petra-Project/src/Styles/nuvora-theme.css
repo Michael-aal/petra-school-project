@@ -1,14 +1,13 @@
 /* Nuvora — clean white / blue / neutral visual system. No blue or unrelated brand colors. */
 :root{
-  color-scheme:light!important;
-  --nuvora-white:#FFFFFF;
-  --nuvora-blue:#1877f2;
-  --nuvora-blue-dark:#1877F2;
-  --nuvora-blue-soft:color-mix(in srgb, #1877F2 10%, #FFFFFF);
-  --nuvora-text:#000000;
-  --nuvora-muted:color-mix(in srgb, #000000 60%, #FFFFFF);
-  --nuvora-border:color-mix(in srgb, #000000 10%, transparent);
-  --nuvora-bg:#FFFFFF;
+  --nuvora-white:var(--petra-color-white);
+  --nuvora-blue:var(--petra-color-primary);
+  --nuvora-blue-dark:var(--petra-color-primary-hover);
+  --nuvora-blue-soft:var(--petra-color-primary-soft);
+  --nuvora-text:var(--petra-color-text);
+  --nuvora-muted:var(--petra-color-muted);
+  --nuvora-border:var(--petra-color-border);
+  --nuvora-bg:var(--petra-color-canvas);
   --nuvora-accent:var(--nuvora-blue);
   --app-bg:var(--nuvora-bg)!important;
   --app-surface:#FFFFFF!important;
@@ -36,6 +35,8 @@
   --dashboard-accent-gradient:none!important;
   --dashboard-accent-gradient-strong:none!important;
 }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
 html,body,#root{background:var(--nuvora-bg)!important;color:var(--nuvora-text)!important}
 body{color:var(--nuvora-text)!important}
 .card,.panel,.form-card,.settings-card,.stat-card,.dashboard-widget,.modal-content,.dashboard-home-panel,.dashboard-home-summary-card,.wallet-panel,.payments-panel,.dashboard-page .table-container,.layout-card{background:#FFFFFF!important;color:var(--nuvora-text)!important;border:1px solid var(--nuvora-border)!important}

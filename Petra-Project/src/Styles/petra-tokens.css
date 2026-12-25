@@ -1,0 +1,84 @@
+/* Petra Design Tokens
+ * Canonical source for brand colors, surfaces, typography, spacing and shape.
+ * Legacy Nuvora/Petra variables below remain as compatibility aliases while
+ * feature styles are migrated incrementally.
+ */
+:root {
+  --petra-color-white: #ffffff;
+  --petra-color-canvas: #f7f9fc;
+  --petra-color-navy: #0f2747;
+  --petra-color-navy-strong: #163a63;
+  --petra-color-primary: #2563eb;
+  --petra-color-primary-hover: #1d4ed8;
+  --petra-color-primary-soft: #eff6ff;
+  --petra-color-text: #10233f;
+  --petra-color-muted: #64748b;
+  --petra-color-border: #e2e8f0;
+  --petra-color-success: #16a34a;
+  --petra-color-warning: #1877f2;
+  --petra-color-danger: #dc2626;
+  --petra-color-info: #2563eb;
+
+  --petra-surface-strong: #eef3f9;
+  --petra-surface-muted: #f4f7fb;
+  --petra-surface-success: #ecfdf3;
+  --petra-surface-warning: #eff6ff;
+  --petra-surface-danger: #fef2f2;
+
+  --petra-type-family: "Manrope", "Inter", "Segoe UI", system-ui, sans-serif;
+  --petra-type-page-title: 1.875rem;
+  --petra-type-section-title: 1.25rem;
+  --petra-type-card-title: 1rem;
+  --petra-type-body: 0.9375rem;
+  --petra-type-secondary: 0.8125rem;
+  --petra-type-meta: 0.75rem;
+
+  --petra-space-1: 4px;
+  --petra-space-2: 8px;
+  --petra-space-3: 12px;
+  --petra-space-4: 16px;
+  --petra-space-5: 20px;
+  --petra-space-6: 24px;
+  --petra-space-7: 32px;
+  --petra-space-8: 48px;
+
+  --petra-radius-sm: 8px;
+  --petra-radius-md: 10px;
+  --petra-radius-card: 12px;
+  --petra-radius-lg: 14px;
+  --petra-radius-pill: 999px;
+
+  --petra-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
+  --petra-shadow-card: 0 10px 30px rgba(15, 39, 71, 0.06);
+  --petra-elevation-lg: 0 18px 45px rgba(15, 39, 71, 0.10);
+  --petra-focus-ring-token: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  --petra-motion-fast: 140ms;
+  --petra-motion-normal: 200ms;
+  --petra-content-width: 1280px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --petra-color-white: #131f33;
+  --petra-color-canvas: #090f1c;
+  --petra-color-navy: #f8fafc;
+  --petra-color-navy-strong: #e2e8f0;
+  --petra-color-primary: #60a5fa;
+  --petra-color-primary-hover: #93c5fd;
+  --petra-color-primary-soft: #163e75;
+  --petra-color-text: #f8fafc;
+  --petra-color-muted: #a9b8cd;
+  --petra-color-border: #26364d;
+  --petra-color-success: #4ade80;
+  --petra-color-warning: #fbbf24;
+  --petra-color-danger: #f87171;
+  --petra-color-info: #60a5fa;
+  --petra-surface-strong: #0f172a;
+  --petra-surface-muted: #0f172a;
+  --petra-surface-success: #123525;
+  --petra-surface-warning: #3b2d12;
+  --petra-surface-danger: #3b1d25;
+  --petra-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.18);
+  --petra-elevation-lg: 0 18px 45px rgba(0, 0, 0, 0.24);
+  --petra-focus-ring-token: 0 0 0 3px rgba(96, 165, 250, 0.24);
+}
