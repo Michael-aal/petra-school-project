@@ -106,15 +106,15 @@ export default function ContactPage() {
               <p>
                 Our support team is available to help you with any issue you may encounter while using the platform.
               </p>
-              <NavLink to="/" className="ctc-link">
-                Visit Help Center <ArrowRight size={14} />
-              </NavLink>
+              <a href="mailto:support@acceede.com" className="ctc-link">
+                Email support <ArrowRight size={14} />
+              </a>
             </div>
           </div>
 
           <div className="contact-card contact-form-card">
             <h3>Send us a message</h3>
-            <p>Fill out the form below and we’ll get back to you shortly.</p>
+            <p>Fill out the details below to open a pre-filled email in your email app. Review it and send it to our team.</p>
 
             <form
               className="contact-form"
