@@ -26,6 +26,11 @@ const quickStatsByRole = {
     { icon: BookOpen, label: "Subjects", value: "8" },
     { icon: CheckCircle2, label: "Attendance", value: "98%" },
   ],
+  student: [
+    { icon: BookOpen, label: "Subjects", value: "—" },
+    { icon: ClipboardList, label: "Assignments", value: "—" },
+    { icon: CheckCircle2, label: "Attendance", value: "—" },
+  ],
 };
 
 const roleHighlights = {
@@ -48,12 +53,21 @@ const roleHighlights = {
     "Notifications",
     "Upcoming Events",
   ],
+  student: [
+    "Attendance Summary",
+    "Recent Results",
+    "Upcoming Assignments",
+    "My Subjects",
+    "School Announcements",
+    "Messages",
+    "Upcoming Events",
+  ],
 };
 
 export default function RoleDashboardShell({ role }) {
   const { userInfo } = useContext(UserContext);
   const location = useLocation();
-  const roleBase = getDashboardRoleBase(location.pathname) || role;
+  const roleBase = (role === "student" && location.pathname.startsWith("/student") ? "student" : getDashboardRoleBase(location.pathname)) || role;
   const config = getDashboardConfigForRole(roleBase);
   const pageConfig = getDashboardPageConfig(roleBase, location.pathname);
   const firstName = getFirstName(userInfo) || "User";

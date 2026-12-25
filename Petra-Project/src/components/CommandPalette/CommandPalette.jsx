@@ -8,6 +8,7 @@ import {
   Wallet,
   CalendarCheck,
   BookOpen,
+  ClipboardList,
   Settings,
   UserPlus,
   PlusCircle,
@@ -20,6 +21,7 @@ import {
   Clock,
   Layers,
   HelpCircle,
+  MessageSquare,
   Building2
 } from "lucide-react";
 import "./CommandPalette.css";
@@ -49,14 +51,46 @@ const commandItems = [
   { id: "mod-support", title: "Help & Support Hub", category: "Navigation", icon: HelpCircle, path: "/dashboard/communication/support" },
 ];
 
-export default function CommandPalette({ isOpen, onClose }) {
+export default function CommandPalette({ isOpen, onClose, role = "principal" }) {
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
   const listRef = useRef(null);
   const navigate = useNavigate();
 
-  const filteredItems = commandItems.filter((item) =>
+  const normalizedRole = String(role || "").toLowerCase().replace(/[\s-]+/g, "_");
+  const roleItems = normalizedRole === "principal" || normalizedRole === "admin"
+    ? commandItems
+    : normalizedRole === "teacher" || normalizedRole === "staff"
+      ? [
+          { id: "staff-dashboard", title: "My Dashboard", category: "Workspace", icon: School, path: "/staff/dashboard" },
+          { id: "staff-classes", title: "My Classes", category: "Workspace", icon: BookOpen, path: "/staff/classes" },
+          { id: "staff-students", title: "My Students", category: "Workspace", icon: GraduationCap, path: "/staff/students" },
+          { id: "staff-attendance", title: "Attendance", category: "Workspace", icon: CalendarCheck, path: "/staff/attendance" },
+          { id: "staff-results", title: "Results", category: "Workspace", icon: FileText, path: "/staff/results" },
+          { id: "staff-messages", title: "Messages", category: "Workspace", icon: MessageSquare, path: "/staff/messages" },
+          { id: "staff-support", title: "Support", category: "Workspace", icon: HelpCircle, path: "/staff/support" },
+        ]
+      : normalizedRole === "parent"
+        ? [
+            { id: "parent-dashboard", title: "Parent Dashboard", category: "Workspace", icon: School, path: "/portal/dashboard" },
+            { id: "parent-children", title: "My Children", category: "Workspace", icon: Users, path: "/portal/children" },
+            { id: "parent-attendance", title: "Attendance", category: "Workspace", icon: CalendarCheck, path: "/portal/attendance" },
+            { id: "parent-results", title: "Results", category: "Workspace", icon: FileText, path: "/portal/results" },
+            { id: "parent-fees", title: "School Fees", category: "Workspace", icon: Wallet, path: "/portal/fees" },
+            { id: "parent-support", title: "Support", category: "Workspace", icon: HelpCircle, path: "/portal/support" },
+          ]
+        : normalizedRole === "student"
+          ? [
+              { id: "student-dashboard", title: "Student Dashboard", category: "Workspace", icon: School, path: "/student/dashboard" },
+              { id: "student-subjects", title: "My Subjects", category: "Workspace", icon: BookOpen, path: "/student/subjects" },
+              { id: "student-assignments", title: "Assignments", category: "Workspace", icon: ClipboardList, path: "/student/assignments" },
+              { id: "student-attendance", title: "Attendance", category: "Workspace", icon: CalendarCheck, path: "/student/attendance" },
+              { id: "student-results", title: "Results", category: "Workspace", icon: FileText, path: "/student/results" },
+              { id: "student-support", title: "Support", category: "Workspace", icon: HelpCircle, path: "/student/support" },
+            ]
+          : [];
+  const filteredItems = roleItems.filter((item) =>
     item.title.toLowerCase().includes(query.toLowerCase()) ||
     item.category.toLowerCase().includes(query.toLowerCase())
   );
