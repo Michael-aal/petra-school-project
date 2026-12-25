@@ -1,6 +1,5 @@
 /* Nuvora — clean white / blue / neutral visual system. No blue or unrelated brand colors. */
 :root{
-  color-scheme:light!important;
   --nuvora-white:var(--petra-color-white);
   --nuvora-blue:var(--petra-color-primary);
   --nuvora-blue-dark:var(--petra-color-primary-hover);
@@ -36,6 +35,8 @@
   --dashboard-accent-gradient:none!important;
   --dashboard-accent-gradient-strong:none!important;
 }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
 html,body,#root{background:var(--nuvora-bg)!important;color:var(--nuvora-text)!important}
 body{color:var(--nuvora-text)!important}
 .card,.panel,.form-card,.settings-card,.stat-card,.dashboard-widget,.modal-content,.dashboard-home-panel,.dashboard-home-summary-card,.wallet-panel,.payments-panel,.dashboard-page .table-container,.layout-card{background:#FFFFFF!important;color:var(--nuvora-text)!important;border:1px solid var(--nuvora-border)!important}
