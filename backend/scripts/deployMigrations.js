@@ -19,6 +19,57 @@ export const MIGRATION_LOCK_RETRY_DELAY_MS = 5000;
 export const buildNoopMigrationSql = (migrationName) =>
   `-- CI/production-only: historical migration skipped because it is incompatible with the current authoritative Prisma schema.\n-- Migration: ${migrationName}\n`;
 
+export const getMigrationDatabaseUrl = (environment = process.env) => {
+  const directUrl = String(environment.DIRECT_URL || "").trim();
+  const pooledUrl = String(environment.DATABASE_URL || "").trim();
+  const connectionUrl = directUrl || pooledUrl;
+
+  if (!connectionUrl) {
+    throw new Error("DIRECT_URL or DATABASE_URL is required to run Prisma migrations.");
+  }
+
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(connectionUrl);
+  } catch {
+    throw new Error("The configured migration database URL is not a valid URL.");
+  }
+
+  if (!["postgres:", "postgresql:"].includes(parsedUrl.protocol)) {
+    throw new Error("The migration database URL must use the postgres:// or postgresql:// protocol.");
+  }
+
+  if (!directUrl) {
+    console.warn(
+      "DIRECT_URL is not configured; Prisma migrations are falling back to DATABASE_URL. " +
+      "Configure DIRECT_URL with your database provider's direct PostgreSQL endpoint.",
+    );
+  }
+
+  return connectionUrl;
+};
+
+export const isDatabaseConnectivityError = (error) => {
+  const parts = [];
+  const visited = new Set();
+  let current = error;
+
+  while (current && typeof current === "object" && !visited.has(current)) {
+    visited.add(current);
+    parts.push(
+      current.message,
+      current.code,
+      current.stderr?.toString?.(),
+      current.stdout?.toString?.(),
+      current.meta ? JSON.stringify(current.meta) : "",
+    );
+    current = current.cause;
+  }
+
+  const message = parts.filter(Boolean).join("\n");
+  return /P1001\b|P1002\b|DatabaseNotReachable|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EHOSTUNREACH|Can't reach database server|connection timed out|connection refused/i.test(message);
+};
+
 export const isMigrationLockTimeout = (error) => {
   const message = [
     error?.message,
@@ -51,7 +102,7 @@ const runPrisma = (args) => {
       // npm exposes Prisma as a .cmd shim on Windows. Node's execFileSync
       // needs a shell to execute that shim; without it Windows returns EINVAL.
       shell: process.platform === "win32",
-      stdio: ["inherit", "inherit", "pipe"],
+      stdio: [ "inherit", "inherit", "pipe" ],
       encoding: "utf8",
     });
   } catch (error) {
@@ -97,6 +148,16 @@ const rollbackFailedHistoricalMigrations = async (prisma) => {
         // A fresh database has no Prisma migration ledger yet; migrate deploy will create it.
         return;
       }
+
+      if (isDatabaseConnectivityError(error)) {
+        throw new Error(
+          "Cannot inspect the Prisma migration ledger because the database is unreachable. " +
+          "No migration was marked rolled back. Verify DIRECT_URL (or DATABASE_URL fallback), " +
+          "the database hostname, network access, and provider status before retrying.",
+          { cause: error },
+        );
+      }
+
       throw error;
     }
 
@@ -145,12 +206,8 @@ const deployWithHistoricalMigrationsSkipped = async () => {
 };
 
 const createMigrationPrisma = () => {
-  if (!process.env.DATABASE_URL) {
-    throw new Error("DATABASE_URL is required to run production migrations.");
-  }
-
   const adapter = new PrismaPg({
-    connectionString: process.env.DATABASE_URL,
+    connectionString: getMigrationDatabaseUrl(),
   });
 
   return new PrismaClient({ adapter });

@@ -8,6 +8,8 @@ export default defineConfig({
     seed: "node prisma/seed.js",
   },
   datasource: {
-    url: process.env.DATABASE_URL || "",
+    // Prisma CLI migrations should use Neon’s direct endpoint when configured.
+    // Keep DATABASE_URL as a backwards-compatible fallback for existing setups.
+    url: process.env.DIRECT_URL || process.env.DATABASE_URL || "",
   },
 });
